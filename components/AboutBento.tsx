@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, MapPin, Clock, Users, Code2, Download } from "lucide-react";
+import { ArrowRight, MapPin, Clock, Users, Code2, ExternalLink } from "lucide-react";
 import { useDeviceType } from "@/lib/hooks";
 import { AboutConfig } from "@/lib/cms";
 import GsapTypingHeading from "./GsapTypingHeading";
@@ -243,18 +243,23 @@ export default function AboutBento({ aboutData }: AboutBentoProps) {
               <button
                 type="button"
                 onClick={() => {
+                  if (resumeUrl.toLowerCase().endsWith(".pdf")) {
+                    window.open(resumeUrl, "_blank");
+                    const link = document.createElement("a");
+                    link.href = resumeUrl;
+                    link.download = "Dareean_Resume.pdf";
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    return;
+                  }
+
                   window.open(resumeUrl, "_blank");
-                  const link = document.createElement("a");
-                  link.href = resumeUrl;
-                  link.download = "Dareean_Resume.pdf";
-                  document.body.appendChild(link);
-                  link.click();
-                  document.body.removeChild(link);
                 }}
                 className="inline-flex items-center gap-2 px-4 py-2 bg-[#4F46E5] text-white text-button-md font-medium rounded-lg hover:bg-[#4338CA] transition-all duration-200 shadow-xs"
               >
-                <Download size={15} />
-                <span>Resume (PDF)</span>
+                <ExternalLink size={15} />
+                <span>Resume</span>
               </button>
 
               <Link

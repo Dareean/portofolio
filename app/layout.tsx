@@ -39,9 +39,13 @@ export default function RootLayout({
           <IntroTransition />
           <WaveTransition />
           <LoadingScreen />
-          <TopNav />
+          <div className="print:hidden">
+            <TopNav />
+          </div>
           <SmoothScroll>{children}</SmoothScroll>
-          <RecruiterAIAssistant />
+          <div className="print:hidden">
+            <RecruiterAIAssistant />
+          </div>
           <div className="noise-bg" />
         </ThemeProvider>
       </body>

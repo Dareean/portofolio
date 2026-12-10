@@ -64,7 +64,7 @@ export default function Hero({ heroData }: HeroProps) {
   const headline1 = heroData?.headlineLine1 || "FROM PIXEL";
   const headline2 = heroData?.headlineLine2 || "TO";
   const headlineAccent = heroData?.headlineAccent || "PEOPLE.";
-  const subtitle = heroData?.subtitle || "Bridging technical execution with human impact — focusing on scalable web systems, geospatial tools, and developer communities.";
+  const subtitle = heroData?.subtitle || "I build full-stack web platforms and data dashboards — turning complex data and real-world problems into software people actually use.";
 
   const pillars = heroData?.pillars || [
     {

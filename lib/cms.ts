@@ -130,7 +130,7 @@ export const DEFAULT_CMS_DATA: PortfolioCMSData = {
     headlineLine1: "FROM PIXEL",
     headlineLine2: "TO",
     headlineAccent: "PEOPLE.",
-    subtitle: "Bridging technical execution with human impact — focusing on scalable web systems, geospatial tools, and developer communities.",
+    subtitle: "I build full-stack web platforms and data dashboards — turning complex data and real-world problems into software people actually use.",
     ctaWorkText: "Explore Selected Work",
     ctaJourneyText: "Read My Journey",
     pillars: [
@@ -171,7 +171,7 @@ export const DEFAULT_CMS_DATA: PortfolioCMSData = {
     locationText: "Palu, Central Sulawesi · 0°53' S",
     philosophyHeading: "From pixel to people — turning complex engineering into human-centered software.",
     philosophyBio: "I see code not merely as syntax, but as a bridge between ideas and reality. Based in Central Sulawesi, I combine formal computer science fundamentals with hands-on product craft.",
-    resumeUrl: "/assets/CV-Rafi(English).pdf",
+    resumeUrl: "/cv",
     statusTag: "Remote Ready",
     timeZone: "Asia/Makassar",
     communityRoles: [
