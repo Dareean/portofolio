@@ -46,7 +46,7 @@
     "philosophyHeading": "From pixel to people — turning complex engineering into human-centered software.",
     "philosophyBio": "Saya melihat kode bukan sekadar sintaks, melainkan jembatan antara ide dan realitas. Berbasis di Palu, Sulawesi Tengah, saya menggabungkan fondasi ilmu komputer formal dengan praktik produk nyata — membangun platform klinis, alat geospasial untuk penanggulangan bencana, serta memberdayakan komunitas teknologi regional.",
     "resumeUrl": "/cv",
-    "statusTag": "Remote Ready",
+    "statusTag": "Available for Summer 2027 internships",
     "timeZone": "Asia/Makassar",
     "communityRoles": [
       {
@@ -615,6 +615,19 @@
         "Responsive Design"
       ],
       "category": "education"
+    }
+  ],
+  "highlights": [
+    {
+      "id": 1,
+      "title": "AI in Learning — Research Training",
+      "category": "research",
+      "organization": "Fuzhou University, Fujian, China",
+      "date": "2026-11",
+      "description": "Research training on AI in learning. Surveyed 22 respondents on how students use AI in their studies, co-authored the research paper, and presented the findings in a 14-slide deck on 15 November 2026.",
+      "outcome": "Co-authored paper · Presented 15 Nov 2026",
+      "link": "",
+      "image": ""
     }
   ],
   "blogs": [

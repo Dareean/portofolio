@@ -88,6 +88,18 @@ export interface CMSExperience {
   image?: string;
 }
 
+export interface CMSHighlight {
+  id: number;
+  title: string;
+  category: "research" | "publication" | "award" | "selection";
+  organization: string;
+  date: string;
+  description: string;
+  outcome: string;
+  link?: string;
+  image?: string;
+}
+
 export interface SiteConfig {
   email: string;
   github: string;
@@ -119,6 +131,7 @@ export interface PortfolioCMSData {
   stories: CMSStory[];
   blogs: CMSBlogPost[];
   experiences: CMSExperience[];
+  highlights: CMSHighlight[];
   site: SiteConfig;
 }
 
@@ -172,7 +185,7 @@ export const DEFAULT_CMS_DATA: PortfolioCMSData = {
     philosophyHeading: "From pixel to people — turning complex engineering into human-centered software.",
     philosophyBio: "I see code not merely as syntax, but as a bridge between ideas and reality. Based in Central Sulawesi, I combine formal computer science fundamentals with hands-on product craft.",
     resumeUrl: "/cv",
-    statusTag: "Remote Ready",
+    statusTag: "Available for Summer 2027 internships",
     timeZone: "Asia/Makassar",
     communityRoles: [
       { org: "Programming Tadulako", role: "Mentor Lead" },
@@ -195,6 +208,20 @@ export const DEFAULT_CMS_DATA: PortfolioCMSData = {
   stories: [],
   blogs: [],
   experiences: [],
+  highlights: [
+    {
+      id: 1,
+      title: "AI in Learning — Research Training",
+      category: "research",
+      organization: "Fuzhou University, Fujian, China",
+      date: "2026-11",
+      description:
+        "Research training on AI in learning. Surveyed 22 respondents on how students use AI in their studies, co-authored the research paper, and presented the findings in a 14-slide deck on 15 November 2026.",
+      outcome: "Co-authored paper · Presented 15 Nov 2026",
+      link: "",
+      image: "",
+    },
+  ],
   site: {
     email: "dareean.business@gmail.com",
     github: "https://github.com/Dareean",

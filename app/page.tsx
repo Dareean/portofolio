@@ -1,6 +1,7 @@
 import Hero from "@/components/Hero";
 import ScrollRevealStatement from "@/components/ScrollRevealStatement";
 import WorkList from "@/components/WorkList";
+import Highlights from "@/components/Highlights";
 import AboutBento from "@/components/AboutBento";
 import WritingFeed from "@/components/WritingFeed";
 import Footer from "@/components/Footer";
@@ -46,6 +47,14 @@ export default async function Home() {
       {/* Selected Work — dynamic featured projects */}
       <GsapRevealSection id="work" yOffset={30} duration={0.8} className="py-section-sm md:py-section">
         <WorkList projects={featuredProjects} />
+      </GsapRevealSection>
+
+      {/* Section Divider */}
+      <div className="section-divider mx-auto max-w-5xl" />
+
+      {/* Research, Publications & Awards */}
+      <GsapRevealSection yOffset={30} duration={0.8}>
+        <Highlights highlights={cmsData.highlights || []} />
       </GsapRevealSection>
 
       {/* Section Divider */}
