@@ -120,7 +120,7 @@ export default function TopNav() {
             <div className="flex items-center gap-3">
               {/* Theme toggle */}
               <button
-                onClick={toggleTheme}
+                onClick={(event) => toggleTheme(event)}
                 className={`w-9 h-9 flex items-center justify-center rounded-md transition-all duration-200 ${
                   isOnDarkHero
                     ? "text-on-dark/60 hover:text-on-dark hover:bg-white/10"

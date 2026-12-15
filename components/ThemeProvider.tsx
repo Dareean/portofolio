@@ -14,7 +14,7 @@ type Theme = "light" | "dark";
 interface ThemeContextType {
   theme: Theme;
   pendingTheme: Theme;
-  toggleTheme: () => void;
+  toggleTheme: (event?: React.MouseEvent<HTMLElement>) => void;
   isTransitioning: boolean;
 }
 
@@ -85,7 +85,7 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
     }
   }, [theme, mounted]);
 
-  const toggleTheme = () => {
+  const toggleTheme = (event?: React.MouseEvent<HTMLElement>) => {
     const newTheme = theme === "dark" ? "light" : "dark";
     setPendingTheme(newTheme);
     const apply = () => {
@@ -93,13 +93,36 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
       document.documentElement.setAttribute("data-theme", newTheme);
     };
     const doc = document as Document & {
-      startViewTransition?: (cb: () => void) => void;
+      startViewTransition?: (cb: () => void) => { ready: Promise<void> };
     };
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (doc.startViewTransition && !reduced) {
-      // Cross-fade the whole page between themes: smooth, and the text
-      // stays readable the whole way. No overlay wave, no white flash.
-      doc.startViewTransition(apply);
+      // The new theme spreads as a circle from the sun/moon button, so the
+      // switch is clearly visible while text stays readable on both sides
+      // of the edge. Falls back to the CSS colour cross-fade elsewhere.
+      const rect = event?.currentTarget.getBoundingClientRect();
+      const x = rect ? rect.left + rect.width / 2 : window.innerWidth - 48;
+      const y = rect ? rect.top + rect.height / 2 : 48;
+      const radius = Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y),
+      );
+      const transition = doc.startViewTransition(apply);
+      transition.ready.then(() => {
+        document.documentElement.animate(
+          {
+            clipPath: [
+              `circle(0px at ${x}px ${y}px)`,
+              `circle(${radius}px at ${x}px ${y}px)`,
+            ],
+          },
+          {
+            duration: 600,
+            easing: "ease-in-out",
+            pseudoElement: "::view-transition-new(root)",
+          },
+        );
+      });
     } else {
       apply();
     }

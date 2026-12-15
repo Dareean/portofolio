@@ -608,13 +608,18 @@ html[data-theme] .border-hairline-strong {
   .bg-tint-gray { background-color: rgb(var(--color-card-tint-gray)); }
 }
 
-/* Theme switch: the whole page cross-fades (View Transitions API where
-   available, colour transitions elsewhere). No overlay wave, no white
-   flash, and text stays readable throughout. */
-::view-transition-old(root),
+/* Theme switch: the new theme spreads as a circle from the toggle button
+   (clip-path animated in ThemeProvider). The old page stays put beneath,
+   so text is readable on both sides of the moving edge. Browsers without
+   View Transitions get the colour cross-fade below instead. */
+::view-transition-old(root) {
+  animation: none;
+  z-index: 1;
+}
 ::view-transition-new(root) {
-  animation-duration: 0.35s;
-  animation-timing-function: ease;
+  animation: none;
+  z-index: 2;
+  mix-blend-mode: normal;
 }
 @media (prefers-reduced-motion: no-preference) {
   body, header, main, main section, main footer, main article,
