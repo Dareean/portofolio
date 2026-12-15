@@ -7,6 +7,7 @@ import React, {
   useEffect,
   ReactNode,
 } from "react";
+import { flushSync } from "react-dom";
 
 type Theme = "light" | "dark";
 
@@ -87,9 +88,21 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
   const toggleTheme = () => {
     const newTheme = theme === "dark" ? "light" : "dark";
     setPendingTheme(newTheme);
-    setIsTransitioning(true);
-    setTimeout(() => setTheme(newTheme), 375);
-    setTimeout(() => setIsTransitioning(false), 800);
+    const apply = () => {
+      flushSync(() => setTheme(newTheme));
+      document.documentElement.setAttribute("data-theme", newTheme);
+    };
+    const doc = document as Document & {
+      startViewTransition?: (cb: () => void) => void;
+    };
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (doc.startViewTransition && !reduced) {
+      // Cross-fade the whole page between themes: smooth, and the text
+      // stays readable the whole way. No overlay wave, no white flash.
+      doc.startViewTransition(apply);
+    } else {
+      apply();
+    }
   };
 
   if (!mounted) {

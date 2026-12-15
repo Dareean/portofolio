@@ -412,7 +412,7 @@ function SearchFilterBar({
               onClick={() => setActiveFilter(cat)}
               className={`relative px-3.5 py-1.5 rounded-full text-[12px] font-mono font-medium transition-all duration-200 whitespace-nowrap border outline-none flex-shrink-0 ${
                 isActive
-                  ? "bg-ink-deep text-on-dark border-ink-deep shadow-sm"
+                  ? "bg-ink-deep text-canvas border-ink-deep shadow-sm"
                   : "bg-transparent text-steel border-hairline hover:text-charcoal hover:border-hairline-strong"
               }`}
             >

@@ -195,7 +195,7 @@ export default function AboutBento({ aboutData }: AboutBentoProps) {
                 sizes="(max-width: 768px) 100vw, 33vw"
                 className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink-deep/90 via-ink-deep/30 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
             </div>
 
             {/* Content over portrait */}

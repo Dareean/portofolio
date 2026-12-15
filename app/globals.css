@@ -607,3 +607,24 @@ html[data-theme] .border-hairline-strong {
   .bg-tint-cream { background-color: rgb(var(--color-card-tint-cream)); }
   .bg-tint-gray { background-color: rgb(var(--color-card-tint-gray)); }
 }
+
+/* Theme switch: the whole page cross-fades (View Transitions API where
+   available, colour transitions elsewhere). No overlay wave, no white
+   flash, and text stays readable throughout. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.35s;
+  animation-timing-function: ease;
+}
+@media (prefers-reduced-motion: no-preference) {
+  body, header, main, main section, main footer, main article,
+  main a, main p, main h1, main h2, main h3, main span, main div {
+    transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}

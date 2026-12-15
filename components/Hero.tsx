@@ -99,7 +99,7 @@ export default function Hero({ heroData }: HeroProps) {
       ref={containerRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative min-h-[90vh] md:min-h-screen flex flex-col justify-between bg-ink text-on-dark overflow-hidden pt-24 pb-20 md:pt-32 md:pb-28 border-b border-white/[0.08]"
+      className="relative min-h-[90vh] md:min-h-screen flex flex-col justify-between bg-brand-navy text-on-dark overflow-hidden pt-24 pb-20 md:pt-32 md:pb-28 border-b border-white/[0.08]"
     >
       {/* Subtle Noise / Grid Pattern Layer */}
       <div className="absolute inset-0 bg-[radial-gradient(#ffffff0a_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none opacity-40" />
@@ -239,7 +239,7 @@ export default function Hero({ heroData }: HeroProps) {
           >
             <Link
               href="#work"
-              className="inline-flex items-center gap-2.5 px-6 py-3 bg-white text-ink text-button-md font-medium rounded-lg hover:bg-white/90 transition-all duration-200 group shadow-elevation-1"
+              className="inline-flex items-center gap-2.5 px-6 py-3 bg-white text-brand-navy text-button-md font-medium rounded-lg hover:bg-white/90 transition-all duration-200 group shadow-elevation-1"
             >
               <span>{heroData?.ctaWorkText || "Explore Selected Work"}</span>
               <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform duration-200" />
