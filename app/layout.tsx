@@ -1,28 +1,18 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
-import SmoothScroll from "@/components/SmoothScroll";
-import LoadingScreen from "@/components/LoadingScreen";
-import IntroTransition from "@/components/IntroTransition";
 import { ThemeProvider } from "@/components/ThemeProvider";
-import WaveTransition from "@/components/WaveTransition";
-import TopNav from "@/components/TopNav";
-import RecruiterAIAssistant from "@/components/RecruiterAIAssistant";
 
-const inter = Inter({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-notion",
-  weight: ["400", "500", "600", "700"],
+  variable: "--font-jakarta",
+  weight: ["300", "400", "600", "700", "800"],
 });
 
 export const metadata: Metadata = {
-  title: "Dareean · Portfolio",
+  title: "Dareean Mardin — Portfolio",
   description:
-    "Full-stack developer & UI/UX enthusiast from Palu, Indonesia. Crafting digital experiences that bridge code and creativity.",
-  icons: {
-    icon: "/assets/logo_lambang_dareean.png",
-    apple: "/assets/logo_lambang_dareean.png",
-  },
+    "I build full-stack web platforms and data dashboards — turning complex data and real-world problems into software people actually use.",
 };
 
 export default function RootLayout({
@@ -31,19 +21,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-theme="light" suppressHydrationWarning>
-      <body
-        className={`${inter.variable} font-sans bg-canvas text-ink selection:bg-primary/20 selection:text-ink antialiased`}
-      >
-        <ThemeProvider>
-          <IntroTransition />
-          <WaveTransition />
-          <LoadingScreen />
-          <TopNav />
-          <SmoothScroll>{children}</SmoothScroll>
-          <RecruiterAIAssistant />
-          <div className="noise-bg" />
-        </ThemeProvider>
+    <html lang="id" data-theme="light" suppressHydrationWarning>
+      <body className={`${jakarta.variable} antialiased`}>
+        <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
   );
