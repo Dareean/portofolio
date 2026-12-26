@@ -139,10 +139,10 @@ export default function IntroTransition() {
 
   const blinds = Array.from({ length: BLIND_COUNT });
 
-  const bgColor = theme === "dark" ? "#0A1530" : "#FFFFFF";
+  const bgColor = theme === "dark" ? "#151310" : "#F4EFE3";
   const blindColor = theme === "dark"
-    ? "linear-gradient(to bottom, #1A2A52, #0A1530, #1A2A52)"
-    : "linear-gradient(to bottom, #F0EEEC, #FAFAF9, #EDE9E4)";
+    ? "linear-gradient(to bottom, #2B2720, #151310, #2B2720)"
+    : "linear-gradient(to bottom, #EDE6D6, #F4EFE3, #E4DAC4)";
 
   return (
     <div
@@ -186,7 +186,7 @@ export default function IntroTransition() {
           <div
             className="absolute inset-[-12px] rounded-full blur-xl opacity-20 pointer-events-none"
             style={{
-              background: "radial-gradient(circle, rgba(86,69,212,0.6) 0%, transparent 70%)",
+              background: "radial-gradient(circle, rgba(255,160,0,0.55) 0%, transparent 70%)",
             }}
           />
         </div>

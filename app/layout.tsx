@@ -1,7 +1,16 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
+import SmoothScroll from "@/components/SmoothScroll";
+import IntroTransition from "@/components/IntroTransition";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import RecruiterAIAssistant from "@/components/RecruiterAIAssistant";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-notion",
+  weight: ["400", "500", "600", "700"],
+});
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -13,6 +22,10 @@ export const metadata: Metadata = {
   title: "Dareean Mardin — Portfolio",
   description:
     "I build full-stack web platforms and data dashboards — turning complex data and real-world problems into software people actually use.",
+  icons: {
+    icon: "/assets/logo_lambang_dareean.png",
+    apple: "/assets/logo_lambang_dareean.png",
+  },
 };
 
 export default function RootLayout({
@@ -22,8 +35,15 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="id" data-theme="light" suppressHydrationWarning>
-      <body className={`${jakarta.variable} antialiased`}>
-        <ThemeProvider>{children}</ThemeProvider>
+      <body
+        className={`${inter.variable} ${jakarta.variable} font-sans bg-canvas text-ink selection:bg-primary/20 selection:text-ink antialiased`}
+      >
+        <ThemeProvider>
+          <IntroTransition />
+          <SmoothScroll>{children}</SmoothScroll>
+          <RecruiterAIAssistant />
+          <div className="noise-bg" />
+        </ThemeProvider>
       </body>
     </html>
   );
