@@ -26,7 +26,7 @@
 .loaderProgress{position:absolute;left:clamp(20px,5vw,72px);right:clamp(20px,5vw,72px);bottom:34px;height:2px;background:rgba(23,20,16,.16)}
 .loaderProgress i{display:block;height:100%;width:0;background:var(--egg);position:relative}
 .loaderProgress i::after{content:"";position:absolute;right:-5px;top:-4px;width:10px;height:10px;background:var(--egg)}
-.lw .nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:80;display:flex;align-items:center;gap:4px;padding:6px;background:rgba(244,239,227,.88);backdrop-filter:blur(14px);border:1px solid rgba(23,20,16,.14);border-radius:999px;box-shadow:0 10px 34px rgba(12,10,7,.22);color:#171410;white-space:nowrap}
+.lw .nav{position:fixed;top:14px;left:50%;transform:translate3d(-50%,0,0);z-index:80;will-change:transform;display:flex;align-items:center;gap:4px;padding:6px;background:rgba(244,239,227,.88);backdrop-filter:blur(14px);border:1px solid rgba(23,20,16,.14);border-radius:999px;box-shadow:0 10px 34px rgba(12,10,7,.22);color:#171410;white-space:nowrap}
 [data-theme=dark] .lw .nav{background:rgba(21,19,16,.88);color:#f4efe3;border-color:rgba(244,239,227,.2)}
 .lw .nav .brand{font-weight:800;padding:7px 12px;letter-spacing:-.02em}.lw .nav .brand i{color:var(--egg);font-style:normal}
 .lw .nav a.link{padding:7px 12px;border-radius:999px;font-size:.92rem;font-weight:600}
@@ -35,11 +35,11 @@
 [data-theme=dark] .lw .nav button{background:#f4efe3;color:#171410}
 @media(max-width:640px){.lw .nav a.link{display:none}.lw .nav{top:10px}}
 /* HERO + checkerboard dissolve */
-.lw .heroWrap{height:220svh;position:relative}
+.lw .heroWrap{height:180svh;position:relative}
 .lw .hero{position:sticky;top:0;height:100svh;min-height:640px;display:flex;flex-direction:column;justify-content:flex-end;color:#f7f2e6;overflow:hidden;background:#100e0b}
 .lw .hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%}
 .lw .hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,8,5,.58) 0%,rgba(10,8,5,.18) 34%,rgba(10,8,5,.42) 58%,rgba(10,8,5,.9) 100%)}
-.lw .checker{position:absolute;inset:0;display:grid;z-index:3;pointer-events:none}
+.lw .checker{position:absolute;inset:0;display:grid;z-index:3;pointer-events:none;contain:strict}
 .lw .checker i{background:var(--paper);opacity:0}
 .lw .hero .inner{position:relative;z-index:4;padding:120px clamp(20px,5vw,72px) 0;will-change:transform,opacity}
 .lw .hero .meta{display:flex;gap:18px;flex-wrap:wrap;font-size:.92rem;font-weight:700;margin-bottom:14px;text-shadow:0 1px 14px rgba(0,0,0,.55)}
@@ -65,7 +65,7 @@
 .lw .tile.clear{background:transparent}
 @media(min-width:900px){.lw .tiles{grid-template-columns:repeat(10,1fr)}.lw .tile{aspect-ratio:1;padding:16px}.lw .tile .lab{font-size:.8rem}}
 @media(max-width:899px){.lw .tile.clear{display:none}.lw .hero h1{font-size:3.05rem}.lw .hero .inner{padding-top:116px}.lw .hero .meta{display:none}.lw .hero .meta{font-size:.85rem;gap:8px}.lw .hero .meta{font-size:.82rem}.lw .tile{aspect-ratio:1.5;padding:14px}.lw .hero .sub{font-size:1rem}.lw .hero .shade{background:linear-gradient(180deg,rgba(10,8,5,.66) 0%,rgba(10,8,5,.34) 36%,rgba(10,8,5,.58) 62%,rgba(10,8,5,.94) 100%)}}
-.lwCover{position:relative;z-index:5;background:rgb(var(--color-canvas));margin-top:-85svh}
+.lwCover{position:relative;z-index:5;background:rgb(var(--color-canvas));margin-top:-68svh}
 .lw .mask{display:block;overflow:hidden}.lw .mask>span{display:block}
 .lw .brandLogo{width:38px;height:38px;margin:-6px 0;object-fit:contain;flex:none}
 [data-theme=dark] .lw .brandLogo{filter:invert(1)}
@@ -74,5 +74,7 @@
 [data-theme=dark] .lw .loaderLogo{filter:invert(1)}
 .lw .heroCollage{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
 .lw .heroCollage img{width:100%;height:100%;object-fit:cover;object-position:top}
-.lw .heroCollage{filter:saturate(.72) brightness(.72)}
+.lw .heroCollage{filter:saturate(.72) brightness(.72);will-change:transform;transform:scale(1.07)}
 .lw .brand{display:inline-flex;align-items:center;gap:9px}
+
+.lwCover>div:first-child section{padding-top:clamp(28px,4.5vh,48px)}

@@ -5,28 +5,43 @@ import "./leeward-hero.css";
 import { logoImg } from "./images";
 
 
-function buildChecker(el: HTMLElement, cols: number, rows: number) {
+type CheckerCell = { el: HTMLElement; t: number; last: number };
+
+function buildChecker(el: HTMLElement, cols: number, rows: number): CheckerCell[] {
   el.style.gridTemplateColumns = `repeat(${cols},1fr)`;
   el.style.gridTemplateRows = `repeat(${rows},1fr)`;
   el.innerHTML = "";
-  const cells: HTMLElement[] = [];
+  const cells: CheckerCell[] = [];
   for (let r = 0; r < rows; r++)
     for (let c = 0; c < cols; c++) {
       const i = document.createElement("i");
       const checker = (r + c) % 2;
+      // Gelombang diagonal halus dari bawah, paritas papan catur kecil,
+      // jitter hash deterministik supaya tidak terasa mekanis.
       const fromBottom = (rows - 1 - r) / Math.max(1, rows - 1);
-      i.dataset.t = String(0.08 + fromBottom * 0.62 + checker * 0.14 + ((c * 7 + r * 13) % 5) * 0.018);
+      const diagonal = (c / Math.max(1, cols - 1) - 0.5) * 0.1;
+      const jitter = (((c * 73 + r * 149) % 17) / 17 - 0.5) * 0.05;
+      const t = 0.04 + fromBottom * 0.66 + checker * 0.07 + diagonal + jitter;
       el.appendChild(i);
-      cells.push(i);
+      cells.push({ el: i, t, last: -1 });
     }
   return cells;
 }
 
-function setChecker(cells: HTMLElement[], p: number) {
-  cells.forEach((i) => {
-    const t = parseFloat(i.dataset.t || "0");
-    i.style.opacity = String(Math.min(1, Math.max(0, (p - t) / 0.14)));
-  });
+const smoothstep = (x: number) => {
+  const v = Math.min(1, Math.max(0, x));
+  return v * v * (3 - 2 * v);
+};
+
+function setChecker(cells: CheckerCell[], p: number) {
+  for (const cell of cells) {
+    // Jendela fade lebar + smoothstep: ubin larut, bukan lompat.
+    const o = smoothstep((p - cell.t) / 0.22);
+    if (Math.abs(o - cell.last) > 0.004) {
+      cell.el.style.opacity = o.toFixed(3);
+      cell.last = o;
+    }
+  }
 }
 
 export default function LeewardHero() {
@@ -52,46 +67,80 @@ export default function LeewardHero() {
     );
     document.querySelectorAll(".reveal,.maskWrap").forEach((el) => io.observe(el));
 
-    const heroCells = heroCheckerRef.current
-      ? buildChecker(heroCheckerRef.current, innerWidth < 760 ? 6 : 12, innerWidth < 760 ? 10 : 8)
-      : [];
+    // Grid rapat: sel sekitar 44px, jauh lebih halus dari 12x8 lama.
+    const buildCells = () =>
+      heroCheckerRef.current
+        ? buildChecker(
+            heroCheckerRef.current,
+            Math.max(10, Math.round(innerWidth / 44)),
+            Math.max(14, Math.round(innerHeight / 44))
+          )
+        : [];
+    let heroCells = buildCells();
 
-    const heroScroll = () => {
-      const wrap = heroWrapRef.current;
+    const collage = heroWrapRef.current?.querySelector<HTMLElement>(".heroCollage");
+
+    const applyProgress = (p: number) => {
       const inner = heroInnerRef.current;
       const tiles = heroTilesRef.current;
-      if (!wrap || !inner || !tiles) return;
-      if (reduced) {
-        setChecker(heroCells, 0);
-        return;
-      }
-      const total = wrap.offsetHeight - innerHeight;
-      const p = Math.min(1, Math.max(0, -wrap.getBoundingClientRect().top / total));
-      const leave = Math.min(1, p / 0.42);
-      inner.style.transform = `translateY(${-leave * 110}px)`;
+      if (!inner || !tiles) return;
+      const leave = smoothstep(p / 0.38);
+      inner.style.transform = `translate3d(0,${(-leave * 96).toFixed(1)}px,0)`;
       inner.style.opacity = String(1 - leave);
-      tiles.style.transform = `translateY(${-leave * 70}px)`;
+      tiles.style.transform = `translate3d(0,${(-leave * 56).toFixed(1)}px,0)`;
       tiles.style.opacity = String(1 - leave);
-      setChecker(heroCells, Math.min(1, Math.max(0, (p - 0.45) / 0.5)));
+      if (collage) {
+        const zoom = 1.07 - smoothstep(p) * 0.07;
+        collage.style.transform = `scale(${zoom.toFixed(4)}) translate3d(0,${(p * 26).toFixed(1)}px,0)`;
+      }
+      setChecker(heroCells, smoothstep((p - 0.3) / 0.64));
     };
 
-
-    let ticking = false;
-    const onScroll = () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        heroScroll();
-        ticking = false;
-      });
+    const targetProgress = () => {
+      const wrap = heroWrapRef.current;
+      if (!wrap) return 0;
+      const total = Math.max(1, wrap.offsetHeight - innerHeight);
+      return Math.min(1, Math.max(0, -wrap.getBoundingClientRect().top / total));
     };
-    addEventListener("scroll", onScroll, { passive: true });
-    addEventListener("resize", onScroll);
-    heroScroll();
+
+    if (reduced) {
+      setChecker(heroCells, 0);
+      return () => io.disconnect();
+    }
+
+    // Progres teredam (lerp berbasis waktu) di atas Lenis yang sudah ada:
+    // gerakan mengikuti scroll dengan redaman, tidak lompat mengikuti mentah.
+    let current = targetProgress();
+    let raf = 0;
+    let lastTime = performance.now();
+    applyProgress(current);
+    const loop = (now: number) => {
+      const dt = Math.min(64, now - lastTime);
+      lastTime = now;
+      const target = targetProgress();
+      const k = 1 - Math.exp(-dt / 110);
+      current += (target - current) * k;
+      if (Math.abs(target - current) < 0.0004) current = target;
+      applyProgress(current);
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+
+    let resizeTimer = 0;
+    const onResize = () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        heroCells = buildCells();
+        current = targetProgress();
+        applyProgress(current);
+      }, 160);
+    };
+    addEventListener("resize", onResize);
     return () => {
       io.disconnect();
-      removeEventListener("scroll", onScroll);
-      removeEventListener("resize", onScroll);
+      cancelAnimationFrame(raf);
+      window.clearTimeout(resizeTimer);
+      removeEventListener("resize", onResize);
     };
   }, []);
 
@@ -122,7 +171,7 @@ export default function LeewardHero() {
         <span className="brand">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className="brandLogo" src={logoImg} alt="" />
-          Dareean Mardin<i>.</i>
+          Dareean<i>.</i>
         </span>
         <a className="link" href="#about">Tentang</a>
         <a className="link" href="#work">Karya</a>
