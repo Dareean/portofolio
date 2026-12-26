@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import "./leeward.css";
-import { demoImg, dashboardImg, kandangImg, timImg } from "./images";
+import { demoImg, dashboardImg, kandangImg, logoImg, timImg } from "./images";
 
 const STAGES = [
   ["Amati", "Turun langsung, lihat masalahnya, catat yang terjadi sebelum menulis kode."],
@@ -218,6 +218,8 @@ export default function LeewardHome() {
         >
           <div className="loaderTiles" ref={loaderTilesRef} />
           <div className="loaderInner">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="loaderLogo" src={logoImg} alt="" />
             <div className="loaderName">
               <span className="mask">
                 <span>Dareean</span>
@@ -238,6 +240,8 @@ export default function LeewardHome() {
 
       <nav className="nav">
         <span className="brand">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="brandLogo" src={logoImg} alt="" />
           Dareean Mardin<i>.</i>
         </span>
         <a className="link" href="#cara">Cara kerja</a>
@@ -251,13 +255,21 @@ export default function LeewardHome() {
 
       <div className="heroWrap" ref={heroWrapRef}>
         <header className="hero">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="bg" src={demoImg} alt="Peternak melihat unit kandang pintar BanuaManu saat demonstrasi malam" />
+          <div className="heroCollage" aria-hidden="true">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/assets/medicflow-showcase2.png" alt="" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/assets/sorot-dummy_showcase.png" alt="" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/assets/dreampos_showcase.jpeg" alt="" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/assets/batik_web.jpeg" alt="" />
+          </div>
           <div className="shade" />
           <div className="checker" ref={heroCheckerRef} aria-hidden="true" />
           <div className="inner" ref={heroInnerRef}>
             <div className="meta">
-              <span>Mahasiswa Teknik Informatika</span>
+              <span>Full-stack developer &amp; builder</span>
               <span>Full-stack web &amp; dashboard data</span>
             </div>
             <h1>
@@ -267,8 +279,8 @@ export default function LeewardHome() {
               </span>
             </h1>
             <p className="sub">
-              I build full-stack web platforms and data dashboards — turning complex data and
-              real-world problems into software people actually use.
+              From pixel to people. Saya membangun sistem full-stack, alat geospasial dan IoT,
+              serta memimpin komunitas teknologi — dari platform klinis sampai festival kampus.
             </p>
             <div className="cta">
               <a className="btn egg" href="#karya">Lihat karya</a>
@@ -276,15 +288,15 @@ export default function LeewardHome() {
             </div>
           </div>
           <div className="tiles" ref={heroTilesRef} aria-label="Bukti singkat">
-            <div className="tile paper"><span className="num">5</span><span className="lab">proyek pilihan</span></div>
+            <div className="tile paper"><span className="num">12+</span><span className="lab">proyek dibangun</span></div>
             <div className="tile clear" />
-            <div className="tile warm"><span className="num">4</span><span className="lab">tahap cara kerja</span></div>
-            <div className="tile glass"><span className="num">3</span><span className="lab">tim kolaborasi</span></div>
+            <div className="tile warm"><span className="num">3</span><span className="lab">pilar: sistem, geospasial, komunitas</span></div>
+            <div className="tile glass"><span className="num">Web</span><span className="lab">Next.js · Laravel · TypeScript</span></div>
             <div className="tile clear" />
-            <div className="tile ink"><span className="num">Web</span><span className="lab">platform &amp; dashboard</span></div>
+            <div className="tile ink"><span className="num">IoT</span><span className="lab">sensor &amp; telemetri</span></div>
             <div className="tile clear" />
-            <div className="tile egg"><span className="num">IoT</span><span className="lab">alat terhubung ke web</span></div>
-            <div className="tile glass"><span className="num">UI</span><span className="lab">antarmuka yang dipakai orang</span></div>
+            <div className="tile egg"><span className="num">Blog</span><span className="lab">tulisan &amp; cerita proses</span></div>
+            <div className="tile glass"><span className="num">Tim</span><span className="lab">mentor &amp; pemimpin komunitas</span></div>
             <div className="tile clear" />
           </div>
         </header>
@@ -294,15 +306,16 @@ export default function LeewardHome() {
         <section className="statement" id="cara">
           <p className="kick">Cara kerja</p>
           <p className="big">
-            Saya membangun perangkat lunak untuk orang yang benar-benar memakainya{" "}
+            Saya melihat kode sebagai jembatan antara ide dan manusia{" "}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="chip" src={demoImg} alt="" /> peternak, petani jagung{" "}
+            <img className="chip" src="/assets/medicflow-showcase2.png" alt="" /> platform klinis,
+            alat geospasial{" "}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="chip" src={timImg} alt="" /> panitia festival, dan tim layanan. Diuji
-            di lapangan{" "}
+            <img className="chip" src="/assets/sorot-dummy_showcase.png" alt="" /> sistem inventaris,
+            marketplace lokal{" "}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="chip" src={kandangImg} alt="" /> lalu diperbaiki dari yang terlihat di
-            sana.
+            <img className="chip" src="/assets/jasakita_showcase.png" alt="" /> sampai memimpin
+            festival dan komunitas developer.
           </p>
         </section>
 
@@ -311,13 +324,13 @@ export default function LeewardHome() {
             <p className="kick">Satu proyek, dari awal sampai jalan</p>
             <div className="frame">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={demoImg} alt="Melihat kebutuhan langsung bersama pemakai" className={stage === 0 ? "on" : ""} />
+              <img src="/assets/sorot-dummy_showcase.png" alt="Memetakan masalah di lapangan" className={stage === 0 ? "on" : ""} />
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={dashboardImg} alt="Merancang antarmuka dan alur produk" className={stage === 1 ? "on" : ""} />
+              <img src="/assets/medicflow-showcase2.png" alt="Merancang antarmuka dan alur produk" className={stage === 1 ? "on" : ""} />
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={kandangImg} alt="Membangun produk dan alatnya" className={stage === 2 ? "on" : ""} />
+              <img src="/assets/dreampos_showcase.jpeg" alt="Membangun sistemnya" className={stage === 2 ? "on" : ""} />
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={timImg} alt="Merawat produk bersama tim dan pemakai" className={stage === 3 ? "on" : ""} />
+              <img src="/assets/greengnsulteng_web.png" alt="Merawat produk bersama komunitas" className={stage === 3 ? "on" : ""} />
               <div className="shade" />
               <div className="checker" ref={stageCheckerRef} aria-hidden="true" />
               <div className={`stageLabel${stageSwap ? " swap" : ""}`}>{STAGES[stage][0]}</div>
@@ -361,56 +374,61 @@ export default function LeewardHome() {
         <section id="karya">
           <p className="kick">Karya pilihan</p>
           <h2 className="maskWrap">
-            <span className="mask"><span>Lima proyek,</span></span>
-            <span className="mask"><span>semuanya dipakai orang.</span></span>
+            <span className="mask"><span>Banyak bidang,</span></span>
+            <span className="mask"><span>satu cara kerja.</span></span>
           </h2>
+
+          <h3 className="groupTitle">Sistem full-stack</h3>
           <div className="proj">
-            <article className="panel p1 reveal">
-              <div className="ph">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={kandangImg} alt="Unit kandang pintar BanuaManu" />
-              </div>
-              <div className="tx">
-                <h3>BanuaManu</h3>
-                <p className="role">Smart coop · Product builder</p>
-                <p>Kandang ayam pintar yang kondisi kandangnya terpantau dari web. Peternak mendaftar sendiri dan menyambungkan alat dengan QR, tanpa mengetik alamat IP.</p>
-                <a className="go" href="https://www.banuamanu.id">Buka banuamanu.id</a>
-              </div>
-            </article>
-            <article className="panel p2 reveal">
-              <div className="ph">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={timImg} alt="Tim Saudagro bersama peternak" />
-              </div>
-              <div className="tx">
-                <h3>Saudagro</h3>
-                <p className="role">Platform kemitraan · Co-Founder &amp; Technology Officer</p>
-                <p>Mempertemukan petani jagung dan peternak ayam petelur dengan harga yang transparan. Saya memimpin teknologinya: platform publik dan dashboard untuk tiap peran.</p>
-                <a className="go" href="https://saudagro.vercel.app">Buka saudagro.vercel.app</a>
-              </div>
-            </article>
-            <article className="panel p3 reveal">
-              <div className="tx">
-                <h3>I-FEST 2026</h3>
-                <p className="role">Festival teknologi · Project Lead</p>
-                <p>Memimpin festival teknologi kampus dari persiapan sampai hari puncak, mengoordinasikan panitia, mitra, dan rangkaian lomba serta seminar.</p>
-              </div>
-            </article>
-            <article className="panel p4 reveal">
-              <div className="tx">
-                <h3>Dashboard layanan</h3>
-                <p className="role">Magang · Antarmuka &amp; data</p>
-                <p>Membangun antarmuka dashboard pemantauan untuk mendukung pemantauan status layanan dan koordinasi tim, plus laporan berkala kinerja layanan.</p>
-              </div>
-            </article>
-            <article className="panel p5 reveal">
-              <div className="tx">
-                <h3>LARAS</h3>
-                <p className="role">Aplikasi bahasa daerah · Builder</p>
-                <p>Platform belajar bahasa daerah dengan pelajaran audio dari penutur asli, dibangun bersama tim kecil.</p>
-                <a className="go" href="https://nusantara-laras.vercel.app">Buka LARAS</a>
-              </div>
-            </article>
+            <article className="panel p1 reveal"><div className="ph">{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/assets/medicflow-showcase2.png" alt="Medicflow" /></div><div className="tx"><h3>Medicflow</h3><p className="role">Platform rekam medis · Next.js, Prisma, PostgreSQL</p><p>Platform pengajuan rekam medis yang memperlancar alur klinis antara pasien dan dokter.</p></div></article>
+            <article className="panel p2 reveal"><div className="ph">{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/assets/dreampos_showcase.jpeg" alt="DreamPOS" /></div><div className="tx"><h3>DreamPOS</h3><p className="role">Sistem inventaris · PHP, MySQL</p><p>Manajemen stok, produk, merek, dan kategori untuk usaha, lengkap dengan ekspor laporan.</p></div></article>
+            <article className="panel p3 reveal"><div className="ph">{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/assets/jasakita_showcase.png" alt="JasaKita" /></div><div className="tx"><h3>JasaKita</h3><p className="role">Marketplace jasa lokal · React, Node.js</p><p>Mempertemukan freelancer dan tukang lokal dengan klien di sekitarnya.</p></div></article>
+            <article className="panel p4 reveal"><div className="ph">{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/assets/batik_web.jpeg" alt="Digital Batik Catalog" /></div><div className="tx"><h3>Digital Batik Catalog</h3><p className="role">Katalog digital · Web</p><p>Katalog batik digital untuk menampilkan motif dan produk perajin secara daring.</p></div></article>
+            <article className="panel p5 reveal"><div className="tx"><h3>Digicakra</h3><p className="role">Platform layanan digital · CMS</p><p>Memodernkan alur pemesanan dan layanan usaha fotokopi, dari pesan sampai pembayaran digital.</p></div></article>
+            <article className="panel p3 reveal"><div className="ph">{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/assets/digital_library.jpeg" alt="Perpustakaan digital" /></div><div className="tx"><h3>Perpustakaan Digital</h3><p className="role">Sistem informasi · Web</p><p>Pengelolaan koleksi dan peminjaman buku secara digital.</p></div></article>
+          </div>
+
+          <h3 className="groupTitle">Geospasial &amp; IoT</h3>
+          <div className="proj">
+            <article className="panel p1 reveal"><div className="ph">{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/assets/sorot-dummy_showcase.png" alt="Sorot" /></div><div className="tx"><h3>Sorot</h3><p className="role">Pelaporan lingkungan geospasial · Flutter, QGIS, Firebase</p><p>Warga melaporkan masalah lingkungan dengan pemetaan GPS otomatis, terpantau real-time.</p></div></article>
+            <article className="panel p2 reveal"><div className="ph">{/* eslint-disable-next-line @next/next/no-img-element */}<img src={kandangImg} alt="Unit kandang pintar Kasubi" /></div><div className="tx"><h3>Kasubi Smart Coop</h3><p className="role">IoT peternakan · ESP32, web dashboard</p><p>Kondisi kandang ayam terpantau dari web, alat tersambung lewat QR. Satu dari banyak karya, bukan satu-satunya.</p><a className="go" href="https://www.banuamanu.id">Buka banuamanu.id</a></div></article>
+            <article className="panel p5 reveal"><div className="tx"><h3>Saudagro</h3><p className="role">Platform kemitraan · Co-Founder &amp; Technology Officer</p><p>Mempertemukan petani jagung dan peternak ayam petelur dengan harga transparan.</p><a className="go" href="https://saudagro.vercel.app">Buka saudagro.vercel.app</a></div></article>
+          </div>
+
+          <h3 className="groupTitle">Komunitas &amp; kepemimpinan</h3>
+          <div className="proj">
+            <article className="panel p1 reveal"><div className="ph">{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/assets/dareean_web.png" alt="I-FEST 2026" /></div><div className="tx"><h3>I-FEST 2026</h3><p className="role">Dashboard operasi &amp; landing page · Laravel, Livewire</p><p>Sistem pelacakan operasi kepanitiaan dan situs resmi festival informatika kampus, yang juga saya pimpin.</p><a className="go" href="https://ifestuntad.my.id">Buka ifestuntad.my.id</a></div></article>
+            <article className="panel p2 reveal"><div className="ph">{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/assets/greengnsulteng_web.png" alt="Green Generation Sulawesi Tengah" /></div><div className="tx"><h3>Green Generation Sulteng</h3><p className="role">Situs komunitas lingkungan · Next.js</p><p>Platform kampanye konservasi dan pendaftaran kegiatan komunitas muda peduli lingkungan.</p><a className="go" href="https://greengenerationsulteng.org">Buka situsnya</a></div></article>
+            <article className="panel p5 reveal"><div className="tx"><h3>LARAS</h3><p className="role">Aplikasi bahasa daerah · Builder</p><p>Platform belajar bahasa daerah dengan pelajaran audio dari penutur asli.</p><a className="go" href="https://nusantara-laras.vercel.app">Buka LARAS</a></div></article>
+          </div>
+        </section>
+
+        <section id="blog">
+          <p className="kick">Tulisan</p>
+          <h2 className="maskWrap">
+            <span className="mask"><span>Cerita di balik</span></span>
+            <span className="mask"><span>prosesnya.</span></span>
+          </h2>
+          <div className="posts">
+            <a className="post reveal" href="/blog"><span className="postCat">Tech</span><h3>Membangun SOROT: Sistem Geospasial Lingkungan</h3><p>Pelajaran dari prototipe pelaporan lingkungan berbasis telemetri GPS real-time.</p><span className="go">Baca di blog</span></a>
+            <a className="post reveal" href="/blog"><span className="postCat">Achievement</span><h3>Perjalanan Menjadi PIC I-FEST 2026</h3><p>Memimpin perencanaan festival teknologi kampus dan mengelola tim lintas divisi.</p><span className="go">Baca di blog</span></a>
+            <a className="post reveal" href="/blog"><span className="postCat">Daily Life</span><h3>Keseharian Web Developer: Kopi, Kode, dan Komunitas</h3><p>Menyeimbangkan kuliah, proyek, dan komunitas developer dari hari ke hari.</p><span className="go">Baca di blog</span></a>
+          </div>
+        </section>
+
+        <section id="pengalaman">
+          <p className="kick">Perjalanan</p>
+          <h2 className="maskWrap">
+            <span className="mask"><span>Pengalaman yang</span></span>
+            <span className="mask"><span>membentuk saya.</span></span>
+          </h2>
+          <div className="steps">
+            <div className="step reveal"><span className="n">2026</span><h3>Magang Telkom Indonesia</h3><p>Antarmuka dashboard pemantauan dan laporan berkala kinerja layanan.</p></div>
+            <div className="step reveal"><span className="n">2026</span><h3>Co-Founder &amp; Technology Officer, Saudagro</h3><p>Memimpin teknologi platform kemitraan petani dan peternak.</p></div>
+            <div className="step reveal"><span className="n">2026</span><h3>Person in Charge, I-FEST 2026</h3><p>Memimpin festival teknologi kampus dari persiapan sampai hari puncak.</p></div>
+            <div className="step reveal"><span className="n">2025</span><h3>Koordinator Mentor, Programming Tadulako</h3><p>Mengatur mentor dan sesi belajar teknis komunitas pemrograman kampus.</p></div>
+            <div className="step reveal"><span className="n">2025</span><h3>Komunitas HammerCode Palu</h3><p>Belajar kolaboratif, code review, workshop, dan hackathon bersama developer Indonesia timur.</p></div>
+            <div className="step reveal"><span className="n">2026</span><h3>Pelatihan riset Fuzhou</h3><p>Belajar riset dan presentasi bersama mahasiswa dan dosen pendamping di Tiongkok.</p></div>
           </div>
         </section>
 
@@ -459,14 +477,13 @@ export default function LeewardHome() {
 
         <section className="footPhoto" id="kontak">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={demoImg} alt="Demonstrasi produk bersama pemakai di lapangan" />
+          <img src="/assets/greengnsulteng_web.png" alt="Karya dan komunitas" />
           <div className="shade" />
           <div className="glassPanel reveal">
             <p className="kick">Kontak</p>
             <h2>Punya masalah nyata yang butuh perangkat lunak?</h2>
             <p>
-              Saya Dareean Mardin, mahasiswa Teknik Informatika. Saya membangun platform web dan
-              dashboard data untuk masalah yang benar-benar dihadapi orang.
+              Saya Dareean Mardin, full-stack developer dan builder. Dari platform klinis, alat geospasial, sampai komunitas teknologi.
             </p>
             <div className="cta">
               <a className="btn egg" href="#karya">Lihat karya</a>
@@ -476,7 +493,11 @@ export default function LeewardHome() {
         </section>
       </main>
       <footer>
-        <span>Dareean Mardin</span>
+        <span className="footBrand">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="footLogo" src={logoImg} alt="" />
+          Dareean Mardin
+        </span>
         <span>Full-stack web · Dashboard data</span>
       </footer>
     </>
