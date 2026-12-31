@@ -609,3 +609,7 @@ html[data-theme] .border-hairline-strong {
   .bg-tint-cream { background-color: rgb(var(--color-card-tint-cream)); }
   .bg-tint-gray { background-color: rgb(var(--color-card-tint-gray)); }
 }
+
+/* Loading P1: reduced-motion / sudah tampil sesi ini -> tanpa kedip */
+@media (prefers-reduced-motion: reduce){[data-p1-loading]{display:none!important}}
+html[data-p1-skip="1"] [data-p1-loading]{display:none!important}

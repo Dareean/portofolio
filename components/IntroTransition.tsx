@@ -1,231 +1,231 @@
 "use client";
 
-// Loading animation custom untuk logo Dareean (31 Des 2026).
-// Konsep gerak seirama referensi ifalf.com yang user sukai — layar hitam,
-// identitas muncul di tengah, lalu transisi ke halaman putih dengan teks
-// naik lewat masker — tetapi seluruh aset, logo, dan teks adalah milik
-// Dareean sendiri. Tidak ada aset/teks/logo Ifal yang disalin.
-//
-// Logo kubus tiga titik dipakai apa adanya (file asli, tanpa invert,
-// tanpa recolor, tanpa mengubah bentuk). Karena logo berwarna hitam,
-// ia ditaruh di atas piringan putih yang mekar di tengah layar hitam;
-// piringan itu kemudian membesar memenuhi layar menjadi transisi
-// ke hero putih.
-//
-// Urutan gerak:
-// 1. Tiga titik putih muncul di posisi segitiga titik logo, garis tipis
-//    menggambar menuju pusat.
-// 2. Piringan putih mekar, logo masuk dengan skala + rotasi kecil yang
-//    melunak (spring), titik dan garis memudar.
-// 3. Nama "DAREEAN" naik lewat masker per huruf, garis rambut tumbuh.
-// 4. Logo mengambang halus sesaat, lalu piringan membesar memenuhi
-//    layar (putih) dan overlay memudar, menyerahkan ke hero putih.
-//    Event "dareean:intro-exit" dikirim saat fase 4 mulai supaya hero
-//    memutar ulang SplitText-nya tepat saat terungkap.
+// Loading P1 "Kubus Terakit" — pilihan user 31 Des 2026.
+// Layar putih, wireframe kubus isometrik menggambar dirinya (satu sisi
+// biru #2563eb), tiga titik jatuh ke posisi titik logo, logo kubus tiga
+// titik apa adanya muncul di dalam kubus, nama naik bermasker, lalu
+// rangka kubus membesar jadi bingkai layar membuka hero putih.
+// Sekali per sesi (sessionStorage), reduced-motion langsung hero,
+// hanya halaman utama. Event "dareean:intro-exit" dikirim saat rangka
+// mulai membesar supaya hero memutar ulang SplitText tepat saat terungkap.
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import gsap from "gsap";
 import Image from "next/image";
+
+const BLUE = "#2563eb";
+const INK = "#0a0a0a";
+const SESSION_KEY = "dareean-loading-p1-sudah-tampil";
+// Timeline kandidat 2,85 dtk dipadatkan ke ~2,2 dtk.
+const SPEED = 1.3;
+const DURATION = 2.9 / SPEED;
+
+const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const seg = (t: number, a: number, b: number) => clamp((t - a) / (b - a));
+const eoc = (x: number) => 1 - Math.pow(1 - x, 3);
+const eio = (x: number) =>
+  x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const eob = (x: number) => {
+  const c = 1.70158;
+  return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2);
+};
+const lerp = (a: number, b: number, x: number) => a + (b - a) * x;
+
+// Kubus isometrik 240x240: segi enam luar + titik pusat Y.
+const PTS: [number, number][] = [
+  [120, 8], [217, 64], [217, 176], [120, 232], [23, 176], [23, 64],
+];
+const EDGES: [number, number, number, number][] = [];
+for (let i = 0; i < 6; i++) {
+  const a = PTS[i];
+  const b = PTS[(i + 1) % 6];
+  EDGES.push([a[0], a[1], b[0], b[1]]);
+}
+EDGES.push([120, 8, 120, 120], [23, 176, 120, 120], [217, 176, 120, 120]);
+
+const DOTS = [
+  { left: "50%", top: "26%", color: INK },
+  { left: "30%", top: "68%", color: INK },
+  { left: "70%", top: "68%", color: BLUE },
+] as const;
 
 export default function IntroTransition() {
   const pathname = usePathname();
-  const containerRef = useRef<HTMLDivElement>(null);
-  const discRef = useRef<HTMLDivElement>(null);
-  const logoRef = useRef<HTMLImageElement>(null);
-  const dotsRef = useRef<HTMLDivElement>(null);
-  const linesRef = useRef<SVGSVGElement>(null);
-  const nameRef = useRef<HTMLDivElement>(null);
-  const ruleRef = useRef<HTMLDivElement>(null);
-  const [showIntro, setShowIntro] = useState(true);
-  const isCms = pathname?.startsWith("/cms");
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [show, setShow] = useState(true);
+  const isHome = pathname === "/";
 
   useEffect(() => {
-    // Dependensi kosong: timeline jalan sekali per mount dan tidak
-    // me-restart saat info device berubah (sumber gerak patah kemarin).
-    if (isCms) {
-      setShowIntro(false);
+    if (!isHome) {
+      setShow(false);
       return;
     }
-    const container = containerRef.current;
-    const disc = discRef.current;
-    const logo = logoRef.current;
-    const dotsWrap = dotsRef.current;
-    const lines = linesRef.current;
-    const name = nameRef.current;
-    const rule = ruleRef.current;
-
     const finish = () => {
       document.body.style.overflow = "";
-      setShowIntro(false);
+      setShow(false);
+    };
+    try {
+      if (sessionStorage.getItem(SESSION_KEY)) {
+        finish();
+        return;
+      }
+      sessionStorage.setItem(SESSION_KEY, "1");
+    } catch {
+      // sessionStorage tidak tersedia: tetap tampil sekali mount ini.
+    }
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      finish();
+      return;
+    }
+    const root = rootRef.current;
+    if (!root) {
+      finish();
+      return;
+    }
+    document.body.style.overflow = "hidden";
+    const edges = Array.from(root.querySelectorAll<SVGLineElement>("[data-edge]"));
+    const lengths = edges.map((e) => e.getTotalLength());
+    edges.forEach((e, i) => {
+      e.style.strokeDasharray = `${lengths[i]}`;
+      e.style.strokeDashoffset = `${lengths[i]}`;
+    });
+    const frame = root.querySelector<HTMLElement>("[data-frame]")!;
+    const dots = Array.from(root.querySelectorAll<HTMLElement>("[data-dot]"));
+    const logo = root.querySelector<HTMLElement>("[data-logo]")!;
+    const nameWrap = root.querySelector<HTMLElement>("[data-namewrap]")!;
+    const letters = Array.from(nameWrap.querySelectorAll<HTMLElement>("[data-l]"));
+    const over = root.querySelector<HTMLElement>("[data-over]")!;
+
+    let raf = 0;
+    let exitSent = false;
+    const start = performance.now();
+    // Safety: loading tidak boleh menggantung lebih dari 3,5 detik.
+    const safety = setTimeout(finish, 3500);
+
+    const render = (raw: number) => {
+      const t = raw * SPEED;
+      const W = window.innerWidth;
+      const H = window.innerHeight;
+      edges.forEach((e, i) => {
+        const p = eio(seg(t, 0.05 + i * 0.055, 0.75 + i * 0.055));
+        e.style.strokeDashoffset = `${lengths[i] * (1 - p)}`;
+      });
+      const grow = eio(seg(t, 2.0, 2.65));
+      const s = lerp(1, (Math.max(W, H) / 240) * 1.6, grow);
+      frame.style.transform = `translate(-50%,-50%) scale(${s})`;
+      frame.style.opacity = `${1 - seg(t, 2.45, 2.8)}`;
+      dots.forEach((d, i) => {
+        const p = eob(seg(t, 0.8 + i * 0.12, 1.25 + i * 0.12));
+        d.style.transform = `translate(-50%,-50%) translateY(${(1 - p) * -46}px) scale(${Math.max(0, p)})`;
+        d.style.opacity = `${clamp(p)}`;
+      });
+      const lp = eoc(seg(t, 1.15, 1.7));
+      logo.style.opacity = `${lp * (1 - seg(t, 1.95, 2.3))}`;
+      logo.style.transform = `translate(-50%,-50%) scale(${lerp(0.82, 1, lp)})`;
+      nameWrap.style.opacity = `${eoc(seg(t, 1.3, 1.55)) * (1 - seg(t, 1.95, 2.25))}`;
+      letters.forEach((el, i) => {
+        const p = eoc(seg(t, 1.35 + i * 0.04, 1.35 + i * 0.04 + 0.55));
+        el.style.transform = `translateY(${(1 - p) * 118}%) rotate(${(1 - p) * 5}deg)`;
+      });
+      over.style.opacity = `${1 - seg(t, 2.3, 2.85)}`;
+      if (!exitSent && t >= 2.0) {
+        exitSent = true;
+        window.dispatchEvent(new Event("dareean:intro-exit"));
+      }
     };
 
-    // Safety fallback: intro tidak boleh menggantung lebih dari 4 detik.
-    const safetyTimer = setTimeout(finish, 4000);
-
-    if (!container || !disc || !logo || !dotsWrap || !lines || !name || !rule) {
-      clearTimeout(safetyTimer);
-      finish();
-      return;
-    }
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      clearTimeout(safetyTimer);
-      finish();
-      return;
-    }
-
-    document.body.style.overflow = "hidden";
-
-    const dots = Array.from(dotsWrap.children) as HTMLElement[];
-    const lineEls = Array.from(lines.querySelectorAll("line")) as SVGLineElement[];
-    const letters = Array.from(name.querySelectorAll("[data-letter]")) as HTMLElement[];
-
-    lineEls.forEach((line) => {
-      const len = line.getTotalLength();
-      gsap.set(line, { strokeDasharray: len, strokeDashoffset: len });
-    });
-    gsap.set(dots, { scale: 0, opacity: 0 });
-    gsap.set(disc, { scale: 0 });
-    gsap.set(logo, { scale: 0.55, rotation: -7, opacity: 0, y: 14 });
-    gsap.set(letters, { yPercent: 115, rotation: 4 });
-    gsap.set(rule, { scaleX: 0, transformOrigin: "50% 50%" });
-
-    const tl = gsap.timeline({
-      defaults: { ease: "power3.out" },
-      onComplete: finish,
-    });
-    // HP / perangkat lemah: tempo sedikit lebih cepat, gerak sama.
-    if (window.innerWidth < 640) tl.timeScale(1.25);
-
-    // 1. Tiga titik muncul, garis menggambar ke pusat.
-    tl.to(dots, {
-      scale: 1,
-      opacity: 1,
-      duration: 0.45,
-      stagger: 0.09,
-      ease: "back.out(2.2)",
-    }, 0.05);
-    tl.to(lineEls, {
-      strokeDashoffset: 0,
-      duration: 0.55,
-      stagger: 0.09,
-      ease: "power2.inOut",
-    }, 0.18);
-
-    // 2. Piringan putih mekar, logo masuk melunak, titik/garis memudar.
-    tl.to(disc, { scale: 1, duration: 0.75, ease: "back.out(1.25)" }, 0.55);
-    tl.to(logo, {
-      scale: 1,
-      rotation: 0,
-      opacity: 1,
-      y: 0,
-      duration: 0.85,
-      ease: "elastic.out(1, 0.72)",
-    }, 0.62);
-    tl.to([dots, lineEls], { opacity: 0, duration: 0.4, ease: "power2.out" }, 0.78);
-
-    // 3. Nama naik lewat masker, garis rambut tumbuh.
-    tl.to(letters, {
-      yPercent: 0,
-      rotation: 0,
-      duration: 0.65,
-      stagger: 0.035,
-      ease: "power4.out",
-    }, 0.95);
-    tl.to(rule, { scaleX: 1, duration: 0.7, ease: "power3.inOut" }, 1.05);
-
-    // Napas: logo mengambang sangat halus.
-    tl.to(logo, { y: -5, duration: 0.55, ease: "sine.inOut" }, 1.55);
-    tl.to(logo, { y: 0, duration: 0.55, ease: "sine.inOut" }, 2.1);
-
-    // 4. Piringan membesar memenuhi layar -> putih hero.
-    tl.call(() => {
-      window.dispatchEvent(new Event("dareean:intro-exit"));
-    }, undefined, 2.05);
-    tl.to([name, rule], { opacity: 0, y: -14, duration: 0.4, ease: "power2.in" }, 2.05);
-    tl.to(logo, { scale: 0.82, opacity: 0, duration: 0.5, ease: "power2.in" }, 2.08);
-    tl.to(disc, {
-      scale: () => {
-        const size = disc.offsetWidth || 220;
-        return (Math.hypot(window.innerWidth, window.innerHeight) / size) * 1.15;
-      },
-      duration: 0.8,
-      ease: "power3.inOut",
-    }, 2.1);
-    tl.to(container, { opacity: 0, duration: 0.35, ease: "power1.out" }, 2.72);
-
+    const loop = () => {
+      const raw = (performance.now() - start) / 1000;
+      render(Math.min(raw, DURATION));
+      if (raw < DURATION) {
+        raf = requestAnimationFrame(loop);
+      } else {
+        clearTimeout(safety);
+        finish();
+      }
+    };
+    raf = requestAnimationFrame(loop);
     return () => {
-      clearTimeout(safetyTimer);
-      tl.kill();
+      cancelAnimationFrame(raf);
+      clearTimeout(safety);
       document.body.style.overflow = "";
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  if (!showIntro || isCms) return null;
+  if (!show || !isHome) return null;
 
   return (
     <div
-      ref={containerRef}
+      ref={rootRef}
       aria-hidden="true"
-      className="fixed inset-0 z-[9999] overflow-hidden bg-[#0a0a0a]"
+      data-p1-loading
+      className="fixed inset-0 z-[9999] overflow-hidden"
+      style={{ fontFamily: "var(--font-jakarta), Inter, Arial, sans-serif" }}
     >
-      {/* Garis dari tiga titik menuju pusat */}
-      <svg
-        ref={linesRef}
-        className="absolute left-1/2 top-[calc(50%-24px)] h-[300px] w-[300px] -translate-x-1/2 -translate-y-1/2 sm:h-[340px] sm:w-[340px]"
-        viewBox="0 0 300 300"
-        fill="none"
-      >
-        <line x1="150" y1="18" x2="150" y2="150" stroke="rgba(255,255,255,0.55)" strokeWidth="1.5" />
-        <line x1="32" y1="252" x2="150" y2="150" stroke="rgba(255,255,255,0.55)" strokeWidth="1.5" />
-        <line x1="268" y1="252" x2="150" y2="150" stroke="rgba(255,255,255,0.55)" strokeWidth="1.5" />
-      </svg>
-
-      {/* Tiga titik putih, posisi segitiga mengikuti titik logo */}
-      <div
-        ref={dotsRef}
-        className="absolute left-1/2 top-[calc(50%-24px)] h-[300px] w-[300px] -translate-x-1/2 -translate-y-1/2 sm:h-[340px] sm:w-[340px]"
-      >
-        <span className="absolute left-1/2 top-[6%] h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white" />
-        <span className="absolute left-[10.7%] top-[84%] h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white" />
-        <span className="absolute left-[89.3%] top-[84%] h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white" />
-      </div>
-
-      {/* Piringan putih + logo Dareean apa adanya */}
-      <div className="absolute left-1/2 top-[calc(50%-24px)] -translate-x-1/2 -translate-y-1/2">
+      <div data-over className="absolute inset-0 bg-white">
         <div
-          ref={discRef}
-          className="flex h-[190px] w-[190px] items-center justify-center rounded-full bg-white will-change-transform sm:h-[220px] sm:w-[220px]"
+          data-frame
+          className="absolute will-change-transform"
+          style={{ left: "50%", top: "46%", width: 240, height: 240, transform: "translate(-50%,-50%)" }}
         >
+          <svg viewBox="0 0 240 240" className="absolute inset-0 h-full w-full" style={{ overflow: "visible" }}>
+            {EDGES.map((e, i) => {
+              const len = Math.hypot(e[2] - e[0], e[3] - e[1]);
+              return (
+                <line
+                  key={i}
+                  data-edge
+                  x1={e[0]} y1={e[1]} x2={e[2]} y2={e[3]}
+                  stroke={i === 0 ? BLUE : INK}
+                  strokeWidth={i === 0 ? 2.6 : 2}
+                  strokeLinecap="round"
+                  strokeDasharray={len}
+                  strokeDashoffset={len}
+                />
+              );
+            })}
+          </svg>
+          {DOTS.map((d, i) => (
+            <span
+              key={i}
+              data-dot
+              className="absolute rounded-full"
+              style={{ left: d.left, top: d.top, width: 11, height: 11, background: d.color, opacity: 0 }}
+            />
+          ))}
           <Image
-            ref={logoRef}
+            data-logo
             src="/assets/logo_lambang_dareean.png"
             alt=""
             width={284}
             height={277}
             priority
-            className="h-[150px] w-[150px] object-contain will-change-transform sm:h-[172px] sm:w-[172px]"
+            className="absolute object-contain"
+            style={{ left: "50%", top: "50%", width: 148, height: 148, opacity: 0, transform: "translate(-50%,-50%)" }}
           />
         </div>
-      </div>
-
-      {/* Nama naik lewat masker + garis rambut */}
-      <div className="absolute inset-x-0 top-[calc(50%+118px)] flex flex-col items-center gap-4 sm:top-[calc(50%+132px)]">
-        <div ref={nameRef} className="flex overflow-hidden pl-[0.55em]" aria-hidden="true">
-          {"DAREEAN".split("").map((ch, i) => (
-            <span
-              key={i}
-              data-letter
-              className="inline-block text-sm font-bold tracking-[0.55em] text-white will-change-transform"
-              style={{ fontFamily: "var(--font-jakarta), Inter, sans-serif" }}
-            >
-              {ch}
-            </span>
-          ))}
+        <div
+          data-namewrap
+          className="absolute inset-x-0 flex flex-col items-center"
+          style={{ top: "calc(46% + 158px)", gap: 12, opacity: 0 }}
+        >
+          <div className="flex overflow-hidden" style={{ color: INK, paddingLeft: "0.55em" }}>
+            {"DAREEAN".split("").map((c, i) => (
+              <span
+                key={i}
+                data-l
+                className="inline-block will-change-transform"
+                style={{ fontWeight: 800, fontSize: 14, letterSpacing: "0.55em", transform: "translateY(118%)" }}
+              >
+                {c}
+              </span>
+            ))}
+          </div>
+          <span style={{ fontSize: 11, letterSpacing: "0.34em", color: "#737373", fontWeight: 700, paddingLeft: "0.34em" }}>
+            PORTFOLIO
+          </span>
         </div>
-        <div ref={ruleRef} className="h-px w-24 bg-white/40 will-change-transform" />
       </div>
     </div>
   );

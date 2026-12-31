@@ -6,6 +6,7 @@ import IntroTransition from "@/components/IntroTransition";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import RecruiterAIAssistant from "@/components/RecruiterAIAssistant";
 import { LanguageProvider } from "@/lib/i18n";
+import Script from "next/script";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -39,6 +40,7 @@ export default function RootLayout({
       <body
         className={`${inter.variable} ${jakarta.variable} font-sans bg-canvas text-ink selection:bg-primary/20 selection:text-ink antialiased`}
       >
+        <Script id="p1-skip-check" strategy="beforeInteractive">{`try{if(sessionStorage.getItem("dareean-loading-p1-sudah-tampil"))document.documentElement.dataset.p1Skip="1"}catch(e){}`}</Script>
         <ThemeProvider>
           <LanguageProvider>
           <IntroTransition />
