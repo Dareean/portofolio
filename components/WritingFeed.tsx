@@ -7,6 +7,43 @@ import { ArrowRight, Clock } from "lucide-react";
 import { useDeviceType } from "@/lib/hooks";
 import { CMSStory, CMSBlogPost } from "@/lib/cms";
 import GsapTypingHeading from "./GsapTypingHeading";
+import { useLang } from "@/lib/i18n";
+
+/* Judul dan ringkasan blog CMS: yang aslinya Indonesia diterjemahkan
+   ke Inggris di sini, yang aslinya Inggris diterjemahkan ke Indonesia.
+   Isi artikelnya sendiri tidak diubah. */
+const BLOG_I18N: Record<string, { en?: { title: string; excerpt: string }; id?: { title: string; excerpt: string } }> = {
+  "perjalanan-pic-ifest-2026": {
+    en: {
+      title: "The Road to Running I-FEST 2026",
+      excerpt:
+        "What it took to lead the planning of the biggest tech festival in UNTAD's Informatics department, manage a cross-division team, and coordinate industry partners.",
+    },
+  },
+  "keseharian-developer-di-palu": {
+    en: {
+      title: "A Web Developer's Days in Central Sulawesi: Coffee, Code, and Community",
+      excerpt:
+        "A day in my life as a developer in Central Sulawesi, balancing classes, freelance Next.js projects, and mentoring at Programming Tadulako.",
+    },
+  },
+  "membangun-sorot-sistem-geospasial": {
+    en: {
+      title: "Building SOROT: Developing an Environmental Geospatial System",
+      excerpt:
+        "Lessons from building a prototype environmental reporting app with real-time GPS telemetry and QGIS integration.",
+    },
+  },
+};
+
+const CATEGORY_ID: Record<string, string> = {
+  Achievement: "Prestasi",
+  "Daily Life": "Keseharian",
+  Tech: "Teknologi",
+  Engineering: "Engineering",
+  "Design Systems": "Design System",
+  Productivity: "Produktivitas",
+};
 
 interface WritingFeedProps {
   storiesData?: CMSStory[];
@@ -17,6 +54,7 @@ export default function WritingFeed({ storiesData, blogsData }: WritingFeedProps
   const containerRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(containerRef, { once: true, margin: "-80px" });
   const deviceInfo = useDeviceType();
+  const { lang, pick } = useLang();
 
   const stories = blogsData && blogsData.length > 0
     ? blogsData.slice(0, 4).map((b) => ({
@@ -40,6 +78,30 @@ export default function WritingFeed({ storiesData, blogsData }: WritingFeedProps
         },
       ];
 
+  const displayStories = stories.map((story) => {
+    const slug = story.link.replace("/blog/", "");
+    const tr = BLOG_I18N[slug]?.[lang];
+    const date = /^\d{4}-\d{2}-\d{2}$/.test(story.date)
+      ? new Date(story.date + "T00:00:00").toLocaleDateString(
+          lang === "en" ? "en-US" : "id-ID",
+          { month: "short", day: "numeric", year: "numeric" }
+        )
+      : story.date;
+    const minutes = story.readTime.match(/\d+/)?.[0];
+    return {
+      ...story,
+      title: tr?.title ?? story.title,
+      excerpt: tr?.excerpt ?? story.excerpt,
+      category: lang === "en" ? story.category : CATEGORY_ID[story.category] ?? story.category,
+      date,
+      readTime: minutes
+        ? lang === "en"
+          ? `${minutes} min read`
+          : `${minutes} mnt baca`
+        : story.readTime,
+    };
+  });
+
   return (
     <section
       id="writing"
@@ -53,16 +115,16 @@ export default function WritingFeed({ storiesData, blogsData }: WritingFeedProps
             <div className="flex items-center gap-3 mb-3">
               <span className="w-8 h-px bg-primary/40" />
               <span className="text-micro-uppercase text-primary font-semibold tracking-wider font-mono">
-                Catatan di Tengah Jalan
+                {pick("Notes Along the Way", "Catatan di Tengah Jalan")}
               </span>
             </div>
             <GsapTypingHeading
-              text="Tulisan"
+              text={pick("Writing", "Tulisan")}
               as="h2"
               className="text-heading-2 md:text-display-lg text-charcoal font-semibold tracking-tight"
             />
             <p className="text-body-md text-slate mt-2 max-w-xl">
-              Sebagian catatan teknis, sebagian sisa pikiran sesudah kegiatan selesai. Tidak semua berakhir dengan kesimpulan.
+              {pick("Part technical notes, part leftover thoughts after an event ends. Not all of them end with a conclusion.", "Sebagian catatan teknis, sebagian sisa pikiran sesudah kegiatan selesai. Tidak semua berakhir dengan kesimpulan.")}
             </p>
           </div>
 
@@ -70,14 +132,14 @@ export default function WritingFeed({ storiesData, blogsData }: WritingFeedProps
             href="/blog"
             className="group inline-flex items-center gap-2 text-button-md font-medium text-steel hover:text-charcoal transition-colors duration-200 font-mono"
           >
-            <span>Lihat Semua Blog</span>
+            <span>{pick("See All Posts", "Lihat Semua Blog")}</span>
             <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform duration-200" />
           </Link>
         </div>
 
         {/* Minimalist Publication Feed — Linear/Substack style */}
         <div className="border-t border-hairline divide-y divide-hairline">
-          {stories.map((story, i) => (
+          {displayStories.map((story, i) => (
             <motion.div
               key={story.id}
               initial={{ opacity: 0, y: deviceInfo.isMobile ? 12 : 20 }}

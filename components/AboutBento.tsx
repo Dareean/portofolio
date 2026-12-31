@@ -8,6 +8,7 @@ import { ArrowRight, MapPin, Clock, Users, Code2, Download } from "lucide-react"
 import { useDeviceType } from "@/lib/hooks";
 import { AboutConfig } from "@/lib/cms";
 import GsapTypingHeading from "./GsapTypingHeading";
+import { useLang } from "@/lib/i18n";
 
 // Vector logos for tech stack
 const DEFAULT_TECH_LOGOS: Record<string, React.ReactNode> = {
@@ -90,6 +91,7 @@ export default function AboutBento({ aboutData }: AboutBentoProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(containerRef, { once: true, margin: "-100px" });
   const deviceInfo = useDeviceType();
+  const { lang, pick } = useLang();
 
   // Real-time clock for Palu (WITA / UTC+8)
   const [paluTime, setPaluTime] = useState<string>("");
@@ -128,12 +130,12 @@ export default function AboutBento({ aboutData }: AboutBentoProps) {
 
   const portrait = aboutData?.portraitImage || "/assets/foto_closeup.jpg";
   const name = aboutData?.fullName || "Dareean Ahmad Raffi";
-  const roleTag = aboutData?.roleTag || "Full-Stack & UI/UX";
-  const location = aboutData?.locationText || "Palu, Central Sulawesi · 0°53' S";
-  const philosophyHeading = aboutData?.philosophyHeading || "From pixel to people — turning complex engineering into human-centered software.";
-  const philosophyBio = aboutData?.philosophyBio || "I see code not merely as syntax, but as a bridge between ideas and reality. Based in Central Sulawesi, I combine formal computer science fundamentals with hands-on product craft.";
+  const roleTag = pick("Informatics Engineering Student · Full-stack Developer", aboutData?.roleTag || "Mahasiswa Teknik Informatika · Full-stack Developer");
+  const location = pick("Central Sulawesi, Indonesia", aboutData?.locationText || "Sulawesi Tengah, Indonesia");
+  const philosophyHeading = pick("From pixels to people, but the road is not straight.", aboutData?.philosophyHeading || "Dari piksel ke orang, tapi jalannya tidak lurus.");
+  const philosophyBio = pick("I am Dareean, an Informatics Engineering student at UNTAD. My days move between code, community, and the field: mentoring at Programming Tadulako, helping run I-FEST, and building the Green Generation showcase. Good technology, to me, is not the most advanced one, but the one people dare to use, criticize, and then improve again.", aboutData?.philosophyBio || "Saya Dareean, mahasiswa Teknik Informatika UNTAD. Hari-hari saya berpindah antara kode, komunitas, dan lapangan, mentoring di Programming Tadulako, mengurus I-FEST, membantu etalase Green Generation. Teknologi yang baik menurut saya bukan yang paling canggih, tapi yang berani dipakai, dikritik, lalu diperbaiki lagi.");
   const resumeUrl = aboutData?.resumeUrl || "/assets/CV-Rafi(English).pdf";
-  const statusTag = aboutData?.statusTag || "Remote Ready";
+  const statusTag = pick("Remote Ready", "Siap Remote");
   const communityRoles = aboutData?.communityRoles || [
     { org: "Programming Tadulako", role: "Mentor Lead" },
     { org: "I-Fest 2026", role: "PIC" },
@@ -163,16 +165,16 @@ export default function AboutBento({ aboutData }: AboutBentoProps) {
           <div className="flex items-center gap-3 mb-3">
             <span className="w-8 h-px bg-primary/40" />
             <span className="text-micro-uppercase text-primary font-semibold tracking-wider font-mono">
-              Profile &amp; Craft
+              {pick("Profile & Craft", "Profil & Keahlian")}
             </span>
           </div>
           <GsapTypingHeading
-            text="Behind the Code"
+            text={pick("Behind the Code", "Di Balik Kode")}
             as="h2"
             className="text-heading-2 md:text-display-lg text-charcoal font-semibold tracking-tight"
           />
           <p className="text-body-md text-slate mt-2 max-w-xl">
-            A snapshot of my identity, engineering philosophy, location, community roots, and active technical stack.
+            {pick("A snapshot of my identity, engineering philosophy, location, community roots, and active technical stack.", "Potret singkat identitas, filosofi berkarya, lokasi, akar komunitas, dan stack teknis yang aktif kupakai.")}
           </p>
         </div>
 
@@ -226,7 +228,7 @@ export default function AboutBento({ aboutData }: AboutBentoProps) {
               <div className="flex items-center gap-2 mb-4">
                 <span className="w-3 h-px bg-primary/60 inline-block" />
                 <span className="text-micro-uppercase text-steel font-semibold tracking-wider font-mono">
-                  Philosophy &amp; Ethos
+                  {pick("Philosophy & Ethos", "Filosofi & Etos")}
                 </span>
               </div>
 
@@ -254,14 +256,14 @@ export default function AboutBento({ aboutData }: AboutBentoProps) {
                 className="inline-flex items-center gap-2 px-4 py-2 bg-[#535353] text-white text-button-md font-medium rounded-lg hover:bg-[#454545] transition-all duration-200 shadow-xs"
               >
                 <Download size={15} />
-                <span>Resume (PDF)</span>
+                <span>{pick("Resume (PDF)", "CV (PDF)")}</span>
               </button>
 
               <Link
                 href="/contact"
                 className="inline-flex items-center gap-2 px-4 py-2 bg-transparent text-charcoal text-button-md font-medium rounded-lg border border-hairline hover:bg-surface-soft transition-all duration-200"
               >
-                Get in Touch
+                {pick("Get in Touch", "Hubungi Saya")}
               </Link>
             </div>
           </motion.div>
@@ -279,7 +281,7 @@ export default function AboutBento({ aboutData }: AboutBentoProps) {
                 <div className="flex items-center gap-2">
                   <MapPin className="w-4 h-4 text-neutral-500" />
                   <span className="text-micro-uppercase text-steel font-semibold tracking-wider font-mono">
-                    Base
+                    {pick("Base", "Basis")}
                   </span>
                 </div>
                 <div className="px-2.5 py-0.5 rounded bg-canvas border border-hairline text-steel text-[10px] font-medium font-mono uppercase tracking-wider">
@@ -288,17 +290,17 @@ export default function AboutBento({ aboutData }: AboutBentoProps) {
               </div>
 
               <h3 className="text-heading-4 text-charcoal font-semibold mb-1">
-                Palu, Indonesia
+                {pick("Central Sulawesi, Indonesia", "Sulawesi Tengah, Indonesia")}
               </h3>
               <p className="text-caption text-steel mb-6">
-                Central Sulawesi · GMT+8 (WITA)
+                {pick("GMT+8 (WITA)", "GMT+8 (WITA)")}
               </p>
 
               {/* Live Time Display */}
               <div className="p-4 rounded-lg bg-canvas border border-hairline">
                 <div className="flex items-center gap-2 text-micro-uppercase text-steel font-semibold mb-1 font-mono">
                   <Clock className="w-3.5 h-3.5 text-steel" />
-                  <span>Local Time</span>
+                  <span>{pick("Local Time", "Waktu Lokal")}</span>
                 </div>
                 <div className="text-heading-3 text-charcoal font-mono font-semibold tracking-tight">
                   {paluTime || "--:--:-- --"}
@@ -307,7 +309,7 @@ export default function AboutBento({ aboutData }: AboutBentoProps) {
             </div>
 
             <p className="text-caption text-slate mt-6 leading-relaxed">
-              Open for remote engineering roles and open-source initiatives.
+              {pick("Open for remote engineering roles and open-source initiatives.", "Terbuka untuk peran engineering remote dan inisiatif open-source.")}
             </p>
           </motion.div>
 
@@ -323,16 +325,16 @@ export default function AboutBento({ aboutData }: AboutBentoProps) {
               <div className="flex items-center gap-2 mb-4">
                 <Users className="w-4 h-4 text-neutral-600" />
                 <span className="text-micro-uppercase text-steel font-semibold tracking-wider font-mono">
-                  Community Roots
+                  {pick("Community Roots", "Akar Komunitas")}
                 </span>
               </div>
 
               <h3 className="text-heading-4 text-charcoal font-semibold mb-2">
-                Empowering Tech Ecosystems
+                {pick("Empowering Tech Ecosystems", "Menghidupkan Ekosistem Teknologi")}
               </h3>
 
               <p className="text-body-sm text-slate leading-relaxed mb-4">
-                Active coordinator at <strong>Programming Tadulako</strong> and Person-in-Charge for <strong>I-Fest 2026</strong>.
+                {lang === "en" ? (<>Mentoring at <strong>Programming Tadulako</strong> and helping run <strong>I-FEST 2026</strong>.</>) : (<>Mentoring di <strong>Programming Tadulako</strong> dan mengurus <strong>I-FEST 2026</strong>.</>)}
               </p>
 
               <div className="space-y-2 mt-4">
@@ -350,7 +352,7 @@ export default function AboutBento({ aboutData }: AboutBentoProps) {
                 href="/journey"
                 className="group inline-flex items-center gap-2 text-button-md font-medium text-primary hover:text-primary-pressed transition-colors duration-200"
               >
-                <span>Read Journey</span>
+                <span>{pick("Read Journey", "Baca Perjalanan")}</span>
                 <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform duration-200" />
               </Link>
             </div>
@@ -368,16 +370,16 @@ export default function AboutBento({ aboutData }: AboutBentoProps) {
               <div className="flex items-center gap-2 mb-4">
                 <Code2 className="w-4 h-4 text-neutral-600" />
                 <span className="text-micro-uppercase text-steel font-semibold tracking-wider font-mono">
-                  Tooling &amp; Stack
+                  {pick("Tooling & Stack", "Alat & Stack")}
                 </span>
               </div>
 
               <h3 className="text-heading-4 text-charcoal font-semibold mb-2">
-                Tech I Work With
+                {pick("Tech I Work With", "Teknologi yang Kupakai")}
               </h3>
 
               <p className="text-body-sm text-slate leading-relaxed mb-4">
-                Selected technologies focused on type-safety, speed, and clean code.
+                {pick("Selected technologies focused on type-safety, speed, and clean code.", "Teknologi pilihan yang fokus pada type-safety, kecepatan, dan kode yang bersih.")}
               </p>
 
               {/* Stack Chips with Vector Logos */}
@@ -395,7 +397,7 @@ export default function AboutBento({ aboutData }: AboutBentoProps) {
             </div>
 
             <div className="mt-6 pt-4 border-t border-hairline flex items-center justify-between text-caption text-steel">
-              <span>Continuous exploration</span>
+              <span>{pick("Continuous exploration", "Terus bereksplorasi")}</span>
               <span className="font-mono">Next.js 14</span>
             </div>
           </motion.div>

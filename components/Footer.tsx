@@ -6,6 +6,7 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useDeviceType } from "@/lib/hooks";
+import { useLang } from "@/lib/i18n";
 
 type FooterLink = { href: string; label: string; external?: boolean };
 
@@ -23,28 +24,32 @@ export default function Footer({ siteData }: FooterProps) {
   const currentYear = new Date().getFullYear();
   const footerRef = useRef<HTMLElement>(null);
   const deviceInfo = useDeviceType();
+  const { pick } = useLang();
 
   const email = siteData?.email || "dmardin@gmail.com";
   const github = siteData?.github || "https://github.com/Dareean";
   const linkedin = siteData?.linkedin || "https://www.linkedin.com/in/dareean-ahmad-raffi-mardin-72247a229/";
   const instagram = siteData?.instagram || "https://www.instagram.com/darenrafi/";
-  const footerNote = siteData?.footerNote || "Bringing stories to life, one pixel at a time. Based in Palu, Central Sulawesi.";
+  const footerNote = pick(
+    "Built slowly from Central Sulawesi. If a piece of work here feels close to a problem you have, we can start with a conversation.",
+    siteData?.footerNote || "Dibangun pelan-pelan dari Sulawesi Tengah. Kalau ada karya yang terasa dekat dengan masalahmu, kita bisa mulai dari obrolan."
+  );
 
   const dynamicFooterLinks: Record<string, FooterLink[]> = {
-    Navigation: [
-      { href: "/", label: "Home" },
-      { href: "/work", label: "Work" },
+    [pick("Navigation", "Navigasi")]: [
+      { href: "/", label: pick("Home", "Beranda") },
+      { href: "/work", label: pick("Work", "Karya") },
       { href: "/blog", label: "Blog" },
-      { href: "/journey", label: "Journey" },
-      { href: "/contact", label: "Contact" },
+      { href: "/journey", label: pick("Journey", "Perjalanan") },
+      { href: "/contact", label: pick("Contact", "Kontak") },
     ],
-    Social: [
+    [pick("Social", "Sosial")]: [
       { href: github, label: "GitHub", external: true },
       { href: linkedin, label: "LinkedIn", external: true },
       { href: instagram, label: "Instagram", external: true },
     ],
-    "Kontak": [
-      { href: `mailto:${email}`, label: "Kirim email", external: true },
+    [pick("Contact", "Kontak")]: [
+      { href: `mailto:${email}`, label: pick("Send email", "Kirim email"), external: true },
     ],
   };
 
@@ -80,7 +85,7 @@ export default function Footer({ siteData }: FooterProps) {
   }, [deviceInfo]);
 
   return (
-    <footer ref={footerRef} className="bg-canvas border-t border-hairline">
+    <footer id="kontak" ref={footerRef} className="bg-canvas border-t border-hairline">
       <div className="max-w-container mx-auto px-6 md:px-8 py-section-sm md:py-section">
         {/* Top section: Logo + Columns */}
         <div className="flex flex-col md:flex-row gap-10 md:gap-16 mb-12">
@@ -137,13 +142,13 @@ export default function Footer({ siteData }: FooterProps) {
         {/* Bottom bar */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-8 border-t border-hairline">
           <p className="text-caption text-steel">
-            © {currentYear} Dareean. All rights reserved.
+            © {currentYear} Dareean. {pick("All rights reserved.", "Hak cipta dilindungi.")}
           </p>
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             className="text-caption-bold text-steel hover:text-primary transition-colors duration-200 flex items-center gap-1.5"
           >
-            ↑ Back to top
+            ↑ {pick("Back to top", "Kembali ke atas")}
           </button>
         </div>
       </div>

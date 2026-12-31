@@ -6,6 +6,28 @@ import { JOURNEY_ITEMS } from "@/lib/data";
 import { Rocket, Code, GraduationCap, Trophy, Briefcase, Users } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useLang } from "@/lib/i18n";
+
+/* Item perjalanan aslinya Inggris di lib/data; versi Indonesianya di sini. */
+const JOURNEY_ID: Record<number, { title: string; description: string }> = {
+  1: { title: "Mulai Perjalanan Development", description: "Mulai belajar web development, mengenal dasar HTML, CSS, dan JavaScript." },
+  2: { title: "Magang Pertama", description: "Selesai magang pertama di PT. Educa Studio sebagai web programmer." },
+  3: { title: "Trainee Program Teaching Factory", description: "Ditugaskan mengikuti Program Teaching Factory di PT. Educa Studio, Gamelab Indonesia sebagai web programmer." },
+  4: { title: "Mulai Tahun Pertama Kuliah", description: "Mulai tahun pertama kuliah, jurusan Teknik Informatika." },
+  5: { title: "Pertama Kali Lomba Beregu", description: "Ikut lomba tingkat kampus kategori Desain UI/UX." },
+  6: { title: "Programming Tadulako", description: "Bergabung komunitas pemrograman untuk mengasah kemampuan programming." },
+  7: { title: "Green Generation Sulawesi Tengah", description: "Ikut program komunitas hijau untuk menumbuhkan kepedulian pada isu lingkungan." },
+  8: { title: "Inovasi Keselamatan Jalan: Proyek Helm Pintar (Guard Riders)", description: "Berkolaborasi merancang helm pintar untuk keselamatan jalan; lolos ke final lomba." },
+};
+
+const TYPE_ID: Record<string, string> = {
+  milestone: "tonggak",
+  project: "proyek",
+  education: "pendidikan",
+  award: "penghargaan",
+  experience: "pengalaman",
+  community: "komunitas",
+};
 
 const typeIcons: Record<string, React.ReactNode> = {
   milestone: <Rocket className="w-4 h-4 text-neutral-400" />,
@@ -26,6 +48,7 @@ const typeColors: Record<string, string> = {
 };
 
 export default function JourneyTimeline() {
+  const { lang, pick } = useLang();
   const sectionRef = useRef<HTMLElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
   const timelineRef = useRef<HTMLDivElement>(null);
@@ -89,13 +112,13 @@ export default function JourneyTimeline() {
       {/* Section Header (GSAP animated) */}
       <div ref={headerRef} className="mb-12 sm:mb-16 md:mb-20 max-w-2xl">
         <span className="text-off-white/40 text-xs sm:text-sm tracking-widest uppercase mb-3 sm:mb-4 block">
-          Jalan yang Sudah Dilewati
+          {pick("The Road So Far", "Jalan yang Sudah Dilewati")}
         </span>
         <h2 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-off-white mb-3 sm:mb-4">
-          Perjalanan
+          {pick("Journey", "Perjalanan")}
         </h2>
         <p className="text-off-white/60 text-sm sm:text-base md:text-lg">
-          Tidak semuanya naik. Ada yang selesai, ada yang masih ditunggu jawabannya, dan ada yang baru terasa gunanya belakangan.
+          {pick("Not everything goes up. Some things are finished, some are still waiting for an answer, and some only show their use much later.", "Tidak semuanya naik. Ada yang selesai, ada yang masih ditunggu jawabannya, dan ada yang baru terasa gunanya belakangan.")}
         </p>
       </div>
 
@@ -116,7 +139,7 @@ export default function JourneyTimeline() {
             <span className="text-off-white/60 text-[10px] sm:text-xs">✦</span>
           </div>
           <span className="ml-14 sm:ml-16 md:ml-0 md:absolute md:left-1/2 md:translate-x-8 text-off-white/40 text-xs sm:text-sm tracking-widest uppercase">
-            The Beginning
+            {pick("The Beginning", "Awalnya")}
           </span>
         </motion.div>
 
@@ -140,24 +163,24 @@ export default function JourneyTimeline() {
               <div className="flex items-center gap-3 mb-3">
                 <span className="text-2xl">{typeIcons[item.type]}</span>
                 <span className="text-off-white/40 font-mono text-sm">
-                  {new Date(item.date).toLocaleDateString("en-US", {
+                  {new Date(item.date).toLocaleDateString(lang === "en" ? "en-US" : "id-ID", {
                     month: "short",
                     year: "numeric",
                   })}
                 </span>
                 <span className="text-off-white/30 text-xs uppercase tracking-widest">
-                  {item.type}
+                  {lang === "en" ? item.type : TYPE_ID[item.type] ?? item.type}
                 </span>
               </div>
 
               {/* Title */}
               <h3 className="font-display text-lg sm:text-xl md:text-2xl text-off-white mb-1.5 sm:mb-2">
-                {item.title}
+                {lang === "en" ? item.title : JOURNEY_ID[item.id]?.title ?? item.title}
               </h3>
 
               {/* Description */}
               <p className="text-off-white/60 text-xs sm:text-sm leading-relaxed">
-                {item.description}
+                {lang === "en" ? item.description : JOURNEY_ID[item.id]?.description ?? item.description}
               </p>
             </div>
           </div>
@@ -175,7 +198,7 @@ export default function JourneyTimeline() {
             <span className="text-xs sm:text-sm">→</span>
           </div>
           <span className="ml-14 sm:ml-16 md:ml-0 md:absolute md:left-1/2 md:translate-x-8 text-off-white text-xs sm:text-sm tracking-widest uppercase font-medium">
-            Will Keep Going...
+            {pick("Will Keep Going...", "Terus Jalan...")}
           </span>
         </motion.div>
       </div>

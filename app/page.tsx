@@ -39,9 +39,7 @@ export default async function Home() {
 
       {/* Prestasi kandidat 1 pilihan user (31 Des 2026): dinding bukti
           sertifikat dan foto prestasi asli, panel hitam aksen biru */}
-      <GsapRevealSection yOffset={30} duration={0.8}>
-        <PrestasiSection />
-      </GsapRevealSection>
+      <PrestasiSection />
 
       {/* Section Divider */}
       <div className="section-divider mx-auto max-w-5xl" />

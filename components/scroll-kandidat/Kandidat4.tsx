@@ -6,9 +6,11 @@
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { PROJECTS, ProjectCard } from "./shared";
+import { useLang } from "@/lib/i18n";
 
 export default function Kandidat4({ titleOnly = false }: { titleOnly?: boolean }) {
   const reduce = useReducedMotion();
+  const { pick } = useLang();
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const progress = useSpring(scrollYProgress, { stiffness: 85, damping: 26, mass: 0.35 });
@@ -26,7 +28,7 @@ export default function Kandidat4({ titleOnly = false }: { titleOnly?: boolean }
         <div ref={ref} className="relative" style={{ height: reduce ? "auto" : "170vh" }}>
           <div className="sticky top-0 flex h-screen flex-col items-center justify-center overflow-hidden px-4 sm:px-6">
             <motion.h2 style={{ scale: titleScale, opacity: titleOpacity }} className="pointer-events-none text-[18vw] font-extrabold tracking-tight text-black md:text-[11rem]">
-              KARYA
+              {pick("WORK", "KARYA")}
             </motion.h2>
             <motion.div
               style={{ scaleX: panelScaleX, opacity: panelOpacity }}
@@ -42,10 +44,10 @@ export default function Kandidat4({ titleOnly = false }: { titleOnly?: boolean }
       <div ref={ref} className="relative" style={{ height: "280vh" }}>
         <div className="sticky top-0 flex h-screen flex-col items-center justify-center overflow-hidden px-4 sm:px-6">
           <motion.h2 style={{ scale: titleScale, opacity: titleOpacity }} className="pointer-events-none absolute text-[18vw] font-extrabold tracking-tight text-black md:text-[11rem]">
-            KARYA
+            {pick("WORK", "KARYA")}
           </motion.h2>
           <motion.div style={{ scaleX: panelScaleX, opacity: panelOpacity }} className="w-full max-w-6xl origin-center rounded-3xl bg-black px-4 py-6 sm:px-6 md:px-10 md:py-10">
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-neutral-400">Karya Saya</p>
+            <p className="text-sm font-bold uppercase tracking-[0.22em] text-neutral-400">{pick("My Work", "Karya Saya")}</p>
             <motion.div style={{ opacity: gridOpacity, y: gridY }} className="mt-4 grid grid-cols-2 gap-3 md:mt-6 md:grid-cols-3 md:gap-4">
               {PROJECTS.map((p) => <ProjectCard key={p.title} {...p} />)}
             </motion.div>

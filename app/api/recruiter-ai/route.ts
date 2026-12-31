@@ -13,7 +13,7 @@ export async function POST(req: Request) {
   }
 
   try {
-    const { messages = [] } = await req.json();
+    const { messages = [], lang = "en" } = await req.json();
 
     if (!Array.isArray(messages) || messages.length === 0) {
       return NextResponse.json(
@@ -106,7 +106,9 @@ BEHAVIOR & RESPONSE GUIDELINES:
 
 4. FORMATTING:
    - Use bolding for key achievements, metrics, or technologies.
-   - Use short bullet points when listing projects or skills for maximum readability.`;
+   - Use short bullet points when listing projects or skills for maximum readability.
+   - Reply in ${lang === "id" ? "Bahasa Indonesia" : "English"}.
+`;
 
     // Fetch active Groq model list dynamically
     let activeModels: string[] = [];

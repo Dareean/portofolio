@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useDeviceType } from "@/lib/hooks";
 import { NarrativeConfig } from "@/lib/cms";
+import { useLang } from "@/lib/i18n";
 
 interface WordProps {
   children: string;
@@ -34,17 +35,22 @@ interface ScrollRevealStatementProps {
 export default function ScrollRevealStatement({ narrativeData }: ScrollRevealStatementProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const deviceInfo = useDeviceType();
+  const { pick } = useLang();
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start 0.85", "end 0.35"],
   });
 
-  const statement =
+  // Narasi CMS berbahasa Indonesia; versi Inggrisnya kamus di sini,
+  // fakta dan rasa kalimatnya sama.
+  const statement = pick(
+    "I started from curiosity, not from a grand plan. Along the way I ran into a clinic, a map of citizen reports, a chicken coop, and a festival stage. Not everything is tidy yet, and maybe it does not have to be. What matters is that every piece of work finds its way back to the people who use it.",
     narrativeData?.statement ||
-    "I see code not just as syntax, but as a bridge between ideas and human reality. My journey is defined by a relentless curiosity — from building scalable software platforms to nurturing tech communities in Central Sulawesi. From pixel to people.";
+      "Saya mulai dari rasa penasaran, bukan dari rencana besar. Di tengah jalan ketemu klinik, peta laporan warga, kandang ayam, sampai panggung festival. Belum semua rapi, dan mungkin memang tidak harus. Yang penting tiap karya pulang ke orang yang memakainya."
+  );
 
-  const tag = narrativeData?.tag || "Narrative & Ethos";
+  const tag = pick("A Small Note", narrativeData?.tag || "Catatan Kecil");
   const words = statement.split(" ");
 
   return (

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { HangingIdCard as LightswindHangingIdCard } from "@/components/lightswind/hanging-id-card";
 import { ID_CARD_PHOTO } from "@/components/id-card-photo";
+import { useLang } from "@/lib/i18n";
 
 /* Kartu ID gantung: komponen ASLI Lightswind UI, diunduh langsung dari
    sumbernya (github.com/codingstella/Lightswind-UI-Library, registry
@@ -12,10 +13,15 @@ import { ID_CARD_PHOTO } from "@/components/id-card-photo";
    Ditambahkan 31 Des 2026 di atas konsep portfolio awal (sebelum rombak
    Eka) atas permintaan user: konsep awal + ID card. */
 export default function IdCardSection() {
+  const { pick } = useLang();
+  const role = pick(
+    "Informatics Engineering Student · Full-stack Developer",
+    "Mahasiswa Teknik Informatika · Full-stack developer"
+  );
   return (
     <section
       id="id-card"
-      aria-label="Kartu identitas Dareean"
+      aria-label={pick("Dareean identity card", "Kartu identitas Dareean")}
       style={{
         background: "#0a0a0a",
         padding: "24px 16px 56px",
@@ -35,14 +41,14 @@ export default function IdCardSection() {
           margin: "8px 0 0",
         }}
       >
-        Tarik kartunya
+        {pick("Pull the card", "Tarik kartunya")}
       </p>
       <LightswindHangingIdCard
         ropeLength={110}
         ropeColor="#ffffff"
         accentColor="#ffffff"
         name="Dareean Ahmad Raffi Mardin"
-        role="Mahasiswa Teknik Informatika · Full-stack developer"
+        role={role}
         badgeId="dmardin.id"
       >
         <div className="flex flex-col h-full">
@@ -66,7 +72,7 @@ export default function IdCardSection() {
           <div className="relative w-full overflow-hidden bg-zinc-200" style={{ height: 168 }}>
             <Image
               src={ID_CARD_PHOTO}
-              alt="Foto Dareean Ahmad Raffi Mardin"
+              alt={pick("Photo of Dareean Ahmad Raffi Mardin", "Foto Dareean Ahmad Raffi Mardin")}
               fill
               sizes="208px"
               className="object-cover"
@@ -79,7 +85,7 @@ export default function IdCardSection() {
               Dareean Ahmad Raffi Mardin
             </p>
             <p className="text-[11px] text-zinc-500 font-medium text-center">
-              Mahasiswa Teknik Informatika · Full-stack developer
+              {role}
             </p>
             <div className="my-2 w-full border-t border-zinc-100" />
             <div className="flex gap-[2px] items-end h-7 px-1" aria-hidden>
@@ -98,7 +104,7 @@ export default function IdCardSection() {
               className="mt-1 px-3 py-0.5 rounded-full text-[9px] font-bold text-white uppercase tracking-widest"
               style={{ background: "#0a0a0a" }}
             >
-              UI/UX · IoT · Komunitas
+              {pick("UI/UX · IoT · Community", "UI/UX · IoT · Komunitas")}
             </div>
           </div>
         </div>

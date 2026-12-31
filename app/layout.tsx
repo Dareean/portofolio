@@ -5,6 +5,7 @@ import SmoothScroll from "@/components/SmoothScroll";
 import IntroTransition from "@/components/IntroTransition";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import RecruiterAIAssistant from "@/components/RecruiterAIAssistant";
+import { LanguageProvider } from "@/lib/i18n";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -34,15 +35,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" data-theme="light" suppressHydrationWarning>
+    <html lang="en" data-theme="light" suppressHydrationWarning>
       <body
         className={`${inter.variable} ${jakarta.variable} font-sans bg-canvas text-ink selection:bg-primary/20 selection:text-ink antialiased`}
       >
         <ThemeProvider>
+          <LanguageProvider>
           <IntroTransition />
           <SmoothScroll>{children}</SmoothScroll>
           <RecruiterAIAssistant />
           <div className="noise-bg" />
+        </LanguageProvider>
         </ThemeProvider>
       </body>
     </html>

@@ -16,6 +16,7 @@ import {
   MessageSquare,
 } from "lucide-react";
 import Image from "next/image";
+import { useLang } from "@/lib/i18n";
 
 interface Message {
   id: string;
@@ -24,16 +25,26 @@ interface Message {
   timestamp: string;
 }
 
-const QUICK_QUESTIONS = [
-  "Apa proyek terbaik Dareean & tech stack-nya?",
-  "Ceritakan peran Dareean di I-Fest 2026 & komunitas!",
-  "Berapa lama pengalaman Dareean di Next.js & Full-Stack?",
-  "Apakah Dareean terbuka untuk tawaran kerja / internship?",
-  "Bagaimana cara menghubungi Dareean langsung?",
-];
+const QUICK_QUESTIONS = {
+  en: [
+    "What are Dareean's best projects and his tech stack?",
+    "Tell me about Dareean's role in I-FEST 2026 and the community!",
+    "How much experience does Dareean have with Next.js and full-stack work?",
+    "Is Dareean open to job or internship offers?",
+    "How can I contact Dareean directly?",
+  ],
+  id: [
+    "Apa proyek terbaik Dareean & tech stack-nya?",
+    "Ceritakan peran Dareean di I-Fest 2026 & komunitas!",
+    "Berapa lama pengalaman Dareean di Next.js & Full-Stack?",
+    "Apakah Dareean terbuka untuk tawaran kerja / internship?",
+    "Bagaimana cara menghubungi Dareean langsung?",
+  ],
+};
 
 export default function RecruiterAIAssistant() {
   const pathname = usePathname();
+  const { lang, pick } = useLang();
 
   // Hide chatbot on CMS pages & login form
   if (pathname?.startsWith("/cms")) {
@@ -46,7 +57,7 @@ export default function RecruiterAIAssistant() {
       id: "welcome",
       role: "assistant",
       content:
-        "Halo! Saya **Dareean AI Copilot** 🤖. Saya siap menjawab pertanyaan seputar keahlian teknis, proyek unggulan, peran kepemimpinan, dan ketersediaan kerja Dareean. Ada yang ingin Anda ketahui?",
+        "Hi! I am the **Dareean AI Copilot** 🤖. I can answer questions about Dareean's technical skills, featured projects, leadership roles, and work availability. What would you like to know?",
       timestamp: "Just now",
     },
   ]);
@@ -93,6 +104,7 @@ export default function RecruiterAIAssistant() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          lang,
           messages: newMessages.map((m) => ({
             role: m.role,
             content: m.content,
@@ -114,7 +126,7 @@ export default function RecruiterAIAssistant() {
         const errorMsg: Message = {
           id: `ai-err-${Date.now()}`,
           role: "assistant",
-          content: data.error || "Maaf, terjadi sedikit kendala koneksi AI. Silakan coba kembali.",
+          content: data.error || pick("Sorry, there was a small AI connection issue. Please try again.", "Maaf, terjadi sedikit kendala koneksi AI. Silakan coba kembali."),
           timestamp: "Error",
         };
         setMessages((prev) => [...prev, errorMsg]);
@@ -123,7 +135,7 @@ export default function RecruiterAIAssistant() {
       const networkErrorMsg: Message = {
         id: `ai-err-${Date.now()}`,
         role: "assistant",
-        content: "Gagal terhubung dengan server AI. Periksa koneksi internet Anda.",
+        content: pick("Could not reach the AI server. Please check your internet connection.", "Gagal terhubung dengan server AI. Periksa koneksi internet Anda."),
         timestamp: "Error",
       };
       setMessages((prev) => [...prev, networkErrorMsg]);
@@ -137,8 +149,10 @@ export default function RecruiterAIAssistant() {
       {
         id: "welcome",
         role: "assistant",
-        content:
-          "Halo! Saya **Dareean AI Copilot** 🤖. Percakapan telah direset. Silakan tanyakan apa pun tentang profil & proyek Dareean!",
+        content: pick(
+          "Hi! I am the **Dareean AI Copilot** 🤖. The conversation has been reset. Ask me anything about Dareean's profile and projects!",
+          "Halo! Saya **Dareean AI Copilot** 🤖. Percakapan telah direset. Silakan tanyakan apa pun tentang profil & proyek Dareean!"
+        ),
         timestamp: "Just now",
       },
     ]);
@@ -224,7 +238,7 @@ export default function RecruiterAIAssistant() {
                   </span>
                 </div>
                 <div className="text-[10px] text-[#727272] mt-1 leading-none font-medium">
-                  Tanyakan apa saja seputar Dareean
+                  {pick("Ask anything about Dareean", "Tanyakan apa saja seputar Dareean")}
                 </div>
               </div>
             </motion.button>
@@ -269,7 +283,7 @@ export default function RecruiterAIAssistant() {
                     </div>
                     <div className="text-[10px] text-[#727272] flex items-center gap-1 mt-0.5 font-medium">
                       <span className="w-1.5 h-1.5 rounded-full bg-neutral-500 animate-pulse" />
-                      <span>Online · Siap menjawab pertanyaan Anda</span>
+                      <span>{pick("Online · Ready to answer your questions", "Online · Siap menjawab pertanyaan Anda")}</span>
                     </div>
                   </div>
                 </div>
@@ -279,7 +293,7 @@ export default function RecruiterAIAssistant() {
                   <button
                     type="button"
                     onClick={handleResetChat}
-                    title="Reset percakapan"
+                    title={pick("Reset conversation", "Reset percakapan")}
                     className="p-1.5 rounded-lg text-[#727272] hover:text-[#171717] hover:bg-[#e7e7e7]/50 transition cursor-pointer"
                   >
                     <RotateCcw size={14} />
@@ -287,7 +301,7 @@ export default function RecruiterAIAssistant() {
                   <button
                     type="button"
                     onClick={() => setIsOpen(false)}
-                    title="Tutup AI Copilot"
+                    title={pick("Close AI Copilot", "Tutup AI Copilot")}
                     className="p-1.5 rounded-lg text-[#727272] hover:text-[#171717] hover:bg-[#e7e7e7]/50 transition cursor-pointer"
                   >
                     <X size={16} />
@@ -365,7 +379,7 @@ export default function RecruiterAIAssistant() {
                     onTouchMove={(e) => e.stopPropagation()}
                     className="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto overscroll-contain"
                   >
-                    {QUICK_QUESTIONS.map((q, idx) => (
+                    {QUICK_QUESTIONS[lang].map((q, idx) => (
                       <button
                         key={idx}
                         type="button"
@@ -393,7 +407,7 @@ export default function RecruiterAIAssistant() {
                     type="text"
                     value={inputValue}
                     onChange={(e) => setInputValue(e.target.value)}
-                    placeholder="Tanya seputar skill, proyek, atau kontak..."
+                    placeholder={pick("Ask about skills, projects, or contact...", "Tanya seputar skill, proyek, atau kontak...")}
                     disabled={isLoading}
                     className="flex-1 h-10 px-3.5 rounded-xl bg-white border border-[#e7e7e7] text-xs text-[#171717] placeholder:text-[#a1a1a1] focus:border-[#535353] focus:outline-none transition shadow-2xs"
                   />
@@ -401,7 +415,7 @@ export default function RecruiterAIAssistant() {
                     type="submit"
                     disabled={!inputValue.trim() || isLoading}
                     className="h-10 w-10 rounded-xl bg-[#535353] hover:bg-[#454545] text-white flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer shadow-xs shrink-0"
-                    title="Kirim pesan"
+                    title={pick("Send message", "Kirim pesan")}
                   >
                     <Send size={14} />
                   </button>
@@ -414,7 +428,7 @@ export default function RecruiterAIAssistant() {
                     className="hover:text-[#535353] hover:underline flex items-center gap-1 font-medium"
                   >
                     <Mail size={10} />
-                    <span>Email Dareean</span>
+                    <span>{pick("Email Dareean", "Email Dareean")}</span>
                   </a>
                 </div>
               </div>
