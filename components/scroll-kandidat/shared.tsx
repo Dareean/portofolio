@@ -9,9 +9,9 @@ export const PROJECTS = [
 ];
 export function ProjectCard({ title, desc }: { title: string; desc: string }) {
   return (
-    <article className="rounded-2xl border border-neutral-200 bg-white p-6 text-left shadow-sm">
-      <h3 className="text-lg font-extrabold tracking-tight text-black">{title}</h3>
-      <p className="mt-2 text-sm leading-relaxed text-neutral-600">{desc}</p>
+    <article className="rounded-2xl border border-neutral-200 bg-white p-4 text-left shadow-sm md:p-6">
+      <h3 className="text-base font-extrabold tracking-tight text-black md:text-lg">{title}</h3>
+      <p className="mt-1 line-clamp-3 text-[13px] leading-relaxed text-neutral-600 md:mt-2 md:line-clamp-none md:text-sm">{desc}</p>
     </article>
   );
 }

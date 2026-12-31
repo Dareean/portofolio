@@ -89,13 +89,13 @@ export default function JourneyTimeline() {
       {/* Section Header (GSAP animated) */}
       <div ref={headerRef} className="mb-12 sm:mb-16 md:mb-20 max-w-2xl">
         <span className="text-off-white/40 text-xs sm:text-sm tracking-widest uppercase mb-3 sm:mb-4 block">
-          My Path
+          Jalan yang Sudah Dilewati
         </span>
         <h2 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-off-white mb-3 sm:mb-4">
-          Journey
+          Perjalanan
         </h2>
         <p className="text-off-white/60 text-sm sm:text-base md:text-lg">
-          A timeline of my career milestones, projects, and growth as a developer.
+          Tidak semuanya naik. Ada yang selesai, ada yang masih ditunggu jawabannya, dan ada yang baru terasa gunanya belakangan.
         </p>
       </div>
 

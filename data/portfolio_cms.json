@@ -35,27 +35,27 @@
     ]
   },
   "narrative": {
-    "tag": "Narrative & Ethos",
-    "statement": "I see code not just as syntax, but as a bridge between ideas and human reality. My journey is defined by a relentless curiosity — from building scalable software platforms to nurturing tech communities in Central Sulawesi. From pixel to people."
+    "tag": "Catatan Kecil",
+    "statement": "Saya mulai dari rasa penasaran, bukan dari rencana besar. Di tengah jalan ketemu klinik, peta laporan warga, kandang ayam, sampai panggung festival. Belum semua rapi, dan mungkin memang tidak harus. Yang penting tiap karya pulang ke orang yang memakainya."
   },
   "about": {
     "portraitImage": "/assets/foto_closeup.jpg",
     "fullName": "Dareean Ahmad Raffi",
-    "roleTag": "Undegraduate Informatics Engineering Student · Full Stack Developer",
-    "locationText": "Palu, Sulawesi Tengah, Indonesia",
-    "philosophyHeading": "From pixel to people — turning complex engineering into human-centered software.",
-    "philosophyBio": "Saya melihat kode bukan sekadar sintaks, melainkan jembatan antara ide dan realitas. Berbasis di Palu, Sulawesi Tengah, saya menggabungkan fondasi ilmu komputer formal dengan praktik produk nyata — membangun platform klinis, alat geospasial untuk penanggulangan bencana, serta memberdayakan komunitas teknologi regional.",
+    "roleTag": "Mahasiswa Teknik Informatika · Full-stack Developer",
+    "locationText": "Sulawesi Tengah, Indonesia",
+    "philosophyHeading": "Dari piksel ke orang, tapi jalannya tidak lurus.",
+    "philosophyBio": "Saya Dareean, mahasiswa Teknik Informatika UNTAD. Hari-hari saya berpindah antara kode, komunitas, dan lapangan, mentoring di Programming Tadulako, mengurus I-FEST, membantu etalase Green Generation. Teknologi yang baik menurut saya bukan yang paling canggih, tapi yang berani dipakai, dikritik, lalu diperbaiki lagi.",
     "resumeUrl": "/assets/CV-Rafi(English).pdf",
     "statusTag": "Remote Ready",
     "timeZone": "Asia/Makassar",
     "communityRoles": [
       {
         "org": "Programming Tadulako",
-        "role": "Mentor Lead"
+        "role": "Mentor"
       },
       {
-        "org": "I-Fest 2026",
-        "role": "PIC"
+        "org": "I-FEST 2026",
+        "role": "HMTI UNTAD"
       }
     ],
     "techStack": [
@@ -704,6 +704,6 @@
     "github": "https://github.com/Dareean",
     "linkedin": "https://www.linkedin.com/in/dareean-ahmad-raffi-mardin-72247a229/",
     "instagram": "https://instagram.com/darenrafi",
-    "footerNote": "Bringing stories to life, one pixel at a time. Verified Live Update 2026."
+    "footerNote": "Dibangun pelan-pelan dari Sulawesi Tengah. Kalau ada karya yang terasa dekat dengan masalahmu, kita bisa mulai dari obrolan."
   }
 }

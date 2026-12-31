@@ -43,8 +43,8 @@ export default function Footer({ siteData }: FooterProps) {
       { href: linkedin, label: "LinkedIn", external: true },
       { href: instagram, label: "Instagram", external: true },
     ],
-    "Get in Touch": [
-      { href: `mailto:${email}`, label: email, external: true },
+    "Kontak": [
+      { href: `mailto:${email}`, label: "Kirim email", external: true },
     ],
   };
 

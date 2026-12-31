@@ -7,13 +7,23 @@
 // React Bits SplitText, diunduh dari registry resmi reactbits.dev,
 // lisensi MIT + Commons Clause (components/react-bits/LICENSE.md).
 // Adaptasi hanya hitam-putih + isi sendiri, logo kubus apa adanya.
+import { useEffect, useState } from "react";
 import SplitText from "@/components/react-bits/SplitText";
 import { logoImg } from "@/components/leeward/images";
 
 export default function PortfolioHero() {
+  // Putar ulang SplitText tepat saat loading logo menyerahkan ke hero
+  // putih (event dari IntroTransition), supaya teks naik lewat masker
+  // terlihat user, bukan selesai di belakang overlay.
+  const [runId, setRunId] = useState(0);
+  useEffect(() => {
+    const replay = () => setRunId((v) => v + 1);
+    window.addEventListener("dareean:intro-exit", replay, { once: true });
+    return () => window.removeEventListener("dareean:intro-exit", replay);
+  }, []);
   return (
     <header className="relative overflow-hidden bg-white text-black">
-      <nav className="mx-auto flex max-w-6xl items-center gap-6 px-6 py-5">
+      <nav className="mx-auto flex max-w-6xl items-center gap-4 px-5 py-5 sm:px-6">
         <span className="flex items-center gap-2 text-lg font-extrabold tracking-tight">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={logoImg} alt="" className="h-8 w-8 rounded object-contain" />
@@ -27,23 +37,26 @@ export default function PortfolioHero() {
         </span>
       </nav>
 
-      <div className="mx-auto max-w-6xl px-6 pb-16 pt-10 md:pb-24 md:pt-16">
+      <div className="mx-auto max-w-6xl px-5 pb-14 pt-10 sm:px-6 md:pb-24 md:pt-16">
         <p className="text-sm font-bold uppercase tracking-[0.22em] text-neutral-500">
-          Full-stack developer &amp; builder
+          Mahasiswa · Builder · Komunitas
         </p>
         <SplitText
+          key={runId}
           text="Halo, saya Dareean"
           tag="h1"
           splitType="chars"
+          textAlign="left"
           delay={45}
           duration={0.9}
           from={{ opacity: 0, y: 60 }}
           to={{ opacity: 1, y: 0 }}
-          className="mt-4 text-left text-[11.5vw] font-extrabold leading-[1.05] tracking-tight md:text-[7.5rem] md:leading-[0.95]"
+          className="mt-4 block w-full text-left text-[clamp(2.55rem,11vw,7.5rem)] font-extrabold leading-[1.02] tracking-tight"
         />
         <p className="mt-8 max-w-2xl text-base leading-relaxed text-neutral-600 md:text-lg">
-          Saya membangun sistem web full-stack, dashboard data, dan perangkat IoT
-          yang dipakai orang sungguhan — dari platform klinis sampai festival kampus.
+          Mahasiswa Teknik Informatika UNTAD. Kadang membangun dashboard, kadang
+          mengurus festival kampus, kadang belajar dari peternak dan petani.
+          Yang sama cuma satu, alatnya harus kepakai orang sungguhan.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <a

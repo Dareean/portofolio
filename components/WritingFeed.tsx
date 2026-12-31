@@ -53,16 +53,16 @@ export default function WritingFeed({ storiesData, blogsData }: WritingFeedProps
             <div className="flex items-center gap-3 mb-3">
               <span className="w-8 h-px bg-primary/40" />
               <span className="text-micro-uppercase text-primary font-semibold tracking-wider font-mono">
-                Writing &amp; Perspective
+                Catatan di Tengah Jalan
               </span>
             </div>
             <GsapTypingHeading
-              text="Selected Publications"
+              text="Tulisan"
               as="h2"
               className="text-heading-2 md:text-display-lg text-charcoal font-semibold tracking-tight"
             />
             <p className="text-body-md text-slate mt-2 max-w-xl">
-              Reflections on software architecture, geospatial tools, and design engineering.
+              Sebagian catatan teknis, sebagian sisa pikiran sesudah kegiatan selesai. Tidak semua berakhir dengan kesimpulan.
             </p>
           </div>
 

@@ -4,6 +4,7 @@ import JourneyTimeline from "@/components/JourneyTimeline";
 import ScrollRevealStatement from "@/components/ScrollRevealStatement";
 import AboutBento from "@/components/AboutBento";
 import Kandidat4 from "@/components/scroll-kandidat/Kandidat4";
+import KaryaA from "@/components/karya-kandidat/KaryaA";
 import WritingFeed from "@/components/WritingFeed";
 import Footer from "@/components/Footer";
 import GsapRevealSection from "@/components/GsapRevealSection";
@@ -29,9 +30,11 @@ export default async function Home() {
       {/* Section Divider */}
       <div className="section-divider mx-auto max-w-5xl" />
 
-      {/* Karya — kandidat 4 pilihan user (31 Des 2026): typography zoom
-          + expanding panel ala @kopp, hitam putih */}
-      <Kandidat4 />
+      {/* Karya — transisi typography zoom kandidat 4 ala @kopp sebagai
+          pembuka, lalu kandidat Karya 1 pilihan user (31 Des 2026):
+          grid editorial aksen biru elektrik, thumbnail proyek nyata */}
+      <Kandidat4 titleOnly />
+      <KaryaA />
 
       {/* Section Divider */}
       <div className="section-divider mx-auto max-w-5xl" />
