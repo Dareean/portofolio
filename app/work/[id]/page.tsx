@@ -45,16 +45,16 @@ export default function ProjectDetailPage() {
   // Determine Icon based on title
   const getProjectIcon = (title: string) => {
     const t = title.toLowerCase();
-    if (t.includes("medicflow")) return <Stethoscope className="w-8 h-8 text-blue-500" />;
-    if (t.includes("sorot")) return <Globe className="w-8 h-8 text-emerald-500" />;
-    if (t.includes("jasakita")) return <Users className="w-8 h-8 text-indigo-500" />;
-    if (t.includes("guard riders") || t.includes("helmet")) return <ShieldAlert className="w-8 h-8 text-amber-500" />;
-    if (t.includes("dreampos") || t.includes("pos")) return <CreditCard className="w-8 h-8 text-rose-500" />;
-    if (t.includes("library")) return <BookOpen className="w-8 h-8 text-cyan-500" />;
-    if (t.includes("employee")) return <UserCheck className="w-8 h-8 text-violet-500" />;
-    if (t.includes("batik")) return <Palette className="w-8 h-8 text-orange-500" />;
-    if (t.includes("green generation") || t.includes("green")) return <Leaf className="w-8 h-8 text-emerald-600" />;
-    if (t.includes("portfolio") || t.includes("dareean")) return <Zap className="w-8 h-8 text-blue-500" />;
+    if (t.includes("medicflow")) return <Stethoscope className="w-8 h-8 text-neutral-500" />;
+    if (t.includes("sorot")) return <Globe className="w-8 h-8 text-neutral-500" />;
+    if (t.includes("jasakita")) return <Users className="w-8 h-8 text-neutral-500" />;
+    if (t.includes("guard riders") || t.includes("helmet")) return <ShieldAlert className="w-8 h-8 text-neutral-500" />;
+    if (t.includes("dreampos") || t.includes("pos")) return <CreditCard className="w-8 h-8 text-neutral-500" />;
+    if (t.includes("library")) return <BookOpen className="w-8 h-8 text-neutral-500" />;
+    if (t.includes("employee")) return <UserCheck className="w-8 h-8 text-neutral-500" />;
+    if (t.includes("batik")) return <Palette className="w-8 h-8 text-neutral-500" />;
+    if (t.includes("green generation") || t.includes("green")) return <Leaf className="w-8 h-8 text-neutral-600" />;
+    if (t.includes("portfolio") || t.includes("dareean")) return <Zap className="w-8 h-8 text-neutral-500" />;
     return <Code className="w-8 h-8 text-slate-500" />;
   };
   const projectIcon = getProjectIcon(project.title);

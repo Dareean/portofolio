@@ -174,10 +174,10 @@ export default function IntroTransition() {
           <Image
             src="/assets/logo_lambang_dareean.png"
             alt="Dareean"
-            width={96}
-            height={96}
+            width={144}
+            height={144}
             priority
-            className="w-20 h-20 sm:w-24 sm:h-24"
+            className="w-28 h-28 sm:w-36 sm:h-36"
             style={{
               filter: theme === "dark" ? "invert(1) brightness(1.2)" : "none",
             }}

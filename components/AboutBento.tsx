@@ -17,12 +17,12 @@ const DEFAULT_TECH_LOGOS: Record<string, React.ReactNode> = {
     </svg>
   ),
   "TypeScript": (
-    <span className="w-3.5 h-3.5 rounded-[2px] bg-[#3178C6] text-white flex items-center justify-center text-[8px] font-bold font-mono leading-none flex-shrink-0">
+    <span className="w-3.5 h-3.5 rounded-[2px] bg-[#6f6f6f] text-white flex items-center justify-center text-[8px] font-bold font-mono leading-none flex-shrink-0">
       TS
     </span>
   ),
   "React 19": (
-    <svg className="w-3.5 h-3.5 text-[#00D8FF] flex-shrink-0" viewBox="-11.5 -10.23174 23 20.46348" fill="none">
+    <svg className="w-3.5 h-3.5 text-[#a3a3a3] flex-shrink-0" viewBox="-11.5 -10.23174 23 20.46348" fill="none">
       <circle cx="0" cy="0" r="2.05" fill="currentColor" />
       <g stroke="currentColor" strokeWidth="1">
         <ellipse rx="11" ry="4.2" />
@@ -32,42 +32,42 @@ const DEFAULT_TECH_LOGOS: Record<string, React.ReactNode> = {
     </svg>
   ),
   "Tailwind CSS": (
-    <svg className="w-3.5 h-3.5 text-[#38BDF8] fill-current flex-shrink-0" viewBox="0 0 24 24">
+    <svg className="w-3.5 h-3.5 text-[#a3a3a3] fill-current flex-shrink-0" viewBox="0 0 24 24">
       <path d="M12.001 4.8c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624C13.666 10.618 15.027 12 18.001 12c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C16.337 6.182 14.976 4.8 12.001 4.8zm-6 7.2c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624 1.177 1.194 2.538 2.576 5.512 2.576 3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C10.337 13.382 8.976 12 6.001 12z"/>
     </svg>
   ),
   "Node.js": (
-    <svg className="w-3.5 h-3.5 text-[#5FA04E] fill-current flex-shrink-0" viewBox="0 0 24 24">
+    <svg className="w-3.5 h-3.5 text-[#8c8c8c] fill-current flex-shrink-0" viewBox="0 0 24 24">
       <path d="M12 0L1.608 6v12L12 24l10.392-6V6L12 0zm0 2.25l8.442 4.875v9.75L12 21.75l-8.442-4.875V7.125L12 2.25z"/>
     </svg>
   ),
   "Prisma ORM": (
-    <svg className="w-3.5 h-3.5 text-[#2D3748] fill-current flex-shrink-0" viewBox="0 0 24 24">
+    <svg className="w-3.5 h-3.5 text-[#363636] fill-current flex-shrink-0" viewBox="0 0 24 24">
       <path d="M22.5 19.5L13.8 2.3c-.6-1.2-2.3-1.2-2.9 0L2.2 19.5c-.6 1.1.3 2.5 1.5 2.5h17.3c1.2 0 2.1-1.4 1.5-2.5zM12 5.5l6.5 13H5.5L12 5.5z"/>
     </svg>
   ),
   "QGIS": (
-    <svg className="w-3.5 h-3.5 text-[#589632] fill-current flex-shrink-0" viewBox="0 0 24 24">
+    <svg className="w-3.5 h-3.5 text-[#828282] fill-current flex-shrink-0" viewBox="0 0 24 24">
       <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
     </svg>
   ),
   "Figma": (
     <svg className="w-3 h-3 flex-shrink-0" viewBox="0 0 38 57" fill="none">
-      <path d="M19 28.5C19 23.2533 23.2533 19 28.5 19C33.7467 19 38 23.2533 38 28.5C38 33.7467 33.7467 38 28.5 38C23.2533 38 19 33.7467 19 28.5Z" fill="#1ABCFE"/>
-      <path d="M0 47.5C0 42.2533 4.25329 38 9.5 38H19V47.5C19 52.7467 14.7467 57 9.5 57C4.25329 57 0 52.7467 0 47.5Z" fill="#0ACF83"/>
-      <path d="M19 0V19H28.5C33.7467 19 38 14.7467 38 9.5C38 4.25329 33.7467 0 28.5 0H19Z" fill="#FF7262"/>
-      <path d="M0 9.5C0 14.7467 4.25329 19 9.5 19H19V0H9.5C4.25329 0 0 4.25329 0 9.5Z" fill="#F24E1E"/>
-      <path d="M0 28.5C0 33.7467 4.25329 38 9.5 38H19V19H9.5C4.25329 19 0 23.2533 0 28.5Z" fill="#A259FF"/>
+      <path d="M19 28.5C19 23.2533 23.2533 19 28.5 19C33.7467 19 38 23.2533 38 28.5C38 33.7467 33.7467 38 28.5 38C23.2533 38 19 33.7467 19 28.5Z" fill="#9e9e9e"/>
+      <path d="M0 47.5C0 42.2533 4.25329 38 9.5 38H19V47.5C19 52.7467 14.7467 57 9.5 57C4.25329 57 0 52.7467 0 47.5Z" fill="#a0a0a0"/>
+      <path d="M19 0V19H28.5C33.7467 19 38 14.7467 38 9.5C38 4.25329 33.7467 0 28.5 0H19Z" fill="#8f8f8f"/>
+      <path d="M0 9.5C0 14.7467 4.25329 19 9.5 19H19V0H9.5C4.25329 0 0 4.25329 0 9.5Z" fill="#6d6d6d"/>
+      <path d="M0 28.5C0 33.7467 4.25329 38 9.5 38H19V19H9.5C4.25329 19 0 23.2533 0 28.5Z" fill="#757575"/>
     </svg>
   ),
   "Python": (
     <svg className="w-3.5 h-3.5 flex-shrink-0" viewBox="0 0 24 24">
-      <path fill="#3776AB" d="M11.91 0c-3.1 0-4.9.43-4.9 2.14v2.14h5v.72H4.9C3.1 5 1.5 6.6 1.5 8.71s1.37 3.57 3.4 3.57h1.4v-1.78c0-1.74 1.4-3.22 3.2-3.22h4.9V4.28C14.4 2.14 13.9.01 11.91 0zm-1.4 1.43c.4 0 .7.32.7.71 0 .4-.3.72-.7.72-.4 0-.71-.32-.71-.72 0-.39.31-.71.71-.71z"/>
-      <path fill="#FFD43B" d="M12.09 24c3.1 0 4.9-.43 4.9-2.14v-2.14h-5v-.72h7.11c1.8 0 3.4-1.6 3.4-3.71s-1.37-3.57-3.4-3.57h-1.4v1.78c0 1.74-1.4 3.22-3.2 3.22h-4.9v3c0 2.14.5 4.27 2.49 4.28zm1.4-1.43c-.4 0-.7-.32-.7-.71 0-.4.3-.72.7-.72.4 0 .71.32.71.72 0 .39-.31-.71-.71-.71z"/>
+      <path fill="#6c6c6c" d="M11.91 0c-3.1 0-4.9.43-4.9 2.14v2.14h5v.72H4.9C3.1 5 1.5 6.6 1.5 8.71s1.37 3.57 3.4 3.57h1.4v-1.78c0-1.74 1.4-3.22 3.2-3.22h4.9V4.28C14.4 2.14 13.9.01 11.91 0zm-1.4 1.43c.4 0 .7.32.7.71 0 .4-.3.72-.7.72-.4 0-.71-.32-.71-.72 0-.39.31-.71.71-.71z"/>
+      <path fill="#a3a3a3" d="M12.09 24c3.1 0 4.9-.43 4.9-2.14v-2.14h-5v-.72h7.11c1.8 0 3.4-1.6 3.4-3.71s-1.37-3.57-3.4-3.57h-1.4v1.78c0 1.74-1.4 3.22-3.2 3.22h-4.9v3c0 2.14.5 4.27 2.49 4.28zm1.4-1.43c-.4 0-.7-.32-.7-.71 0-.4.3-.72.7-.72.4 0 .71.32.71.72 0 .39-.31-.71-.71-.71z"/>
     </svg>
   ),
   "IoT / ESP32": (
-    <svg className="w-3.5 h-3.5 text-rose-500 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg className="w-3.5 h-3.5 text-neutral-500 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <rect x="4" y="4" width="16" height="16" rx="2" />
       <rect x="9" y="9" width="6" height="6" />
       <line x1="9" y1="1" x2="9" y2="4" />
@@ -251,7 +251,7 @@ export default function AboutBento({ aboutData }: AboutBentoProps) {
                   link.click();
                   document.body.removeChild(link);
                 }}
-                className="inline-flex items-center gap-2 px-4 py-2 bg-[#4F46E5] text-white text-button-md font-medium rounded-lg hover:bg-[#4338CA] transition-all duration-200 shadow-xs"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-[#535353] text-white text-button-md font-medium rounded-lg hover:bg-[#454545] transition-all duration-200 shadow-xs"
               >
                 <Download size={15} />
                 <span>Resume (PDF)</span>
@@ -277,7 +277,7 @@ export default function AboutBento({ aboutData }: AboutBentoProps) {
             <div>
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2">
-                  <MapPin className="w-4 h-4 text-rose-500" />
+                  <MapPin className="w-4 h-4 text-neutral-500" />
                   <span className="text-micro-uppercase text-steel font-semibold tracking-wider font-mono">
                     Base
                   </span>
@@ -321,7 +321,7 @@ export default function AboutBento({ aboutData }: AboutBentoProps) {
           >
             <div>
               <div className="flex items-center gap-2 mb-4">
-                <Users className="w-4 h-4 text-purple-600" />
+                <Users className="w-4 h-4 text-neutral-600" />
                 <span className="text-micro-uppercase text-steel font-semibold tracking-wider font-mono">
                   Community Roots
                 </span>
@@ -366,7 +366,7 @@ export default function AboutBento({ aboutData }: AboutBentoProps) {
           >
             <div>
               <div className="flex items-center gap-2 mb-4">
-                <Code2 className="w-4 h-4 text-blue-600" />
+                <Code2 className="w-4 h-4 text-neutral-600" />
                 <span className="text-micro-uppercase text-steel font-semibold tracking-wider font-mono">
                   Tooling &amp; Stack
                 </span>

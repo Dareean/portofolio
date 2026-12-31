@@ -8,21 +8,21 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 const typeIcons: Record<string, React.ReactNode> = {
-  milestone: <Rocket className="w-4 h-4 text-blue-400" />,
-  project: <Code className="w-4 h-4 text-purple-400" />,
-  education: <GraduationCap className="w-4 h-4 text-emerald-400" />,
-  award: <Trophy className="w-4 h-4 text-amber-400" />,
-  experience: <Briefcase className="w-4 h-4 text-rose-400" />,
-  community: <Users className="w-4 h-4 text-cyan-400" />,
+  milestone: <Rocket className="w-4 h-4 text-neutral-400" />,
+  project: <Code className="w-4 h-4 text-neutral-400" />,
+  education: <GraduationCap className="w-4 h-4 text-neutral-400" />,
+  award: <Trophy className="w-4 h-4 text-neutral-400" />,
+  experience: <Briefcase className="w-4 h-4 text-neutral-400" />,
+  community: <Users className="w-4 h-4 text-neutral-400" />,
 };
 
 const typeColors: Record<string, string> = {
-  milestone: "border-blue-400/50",
-  project: "border-purple-400/50",
-  education: "border-green-400/50",
-  award: "border-yellow-400/50",
-  experience: "border-pink-400/50",
-  community: "border-cyan-400/50",
+  milestone: "border-neutral-400/50",
+  project: "border-neutral-400/50",
+  education: "border-neutral-400/50",
+  award: "border-neutral-400/50",
+  experience: "border-neutral-400/50",
+  community: "border-neutral-400/50",
 };
 
 export default function JourneyTimeline() {

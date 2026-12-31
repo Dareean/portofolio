@@ -156,7 +156,7 @@ export default function ArticleReaderClient({
       {/* ── Top Pinned Reading Progress Bar ── */}
       <motion.div
         style={{ scaleX }}
-        className="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-indigo-400 to-amber-400 origin-left z-50"
+        className="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-neutral-400 to-neutral-400 origin-left z-50"
       />
 
       <div className="max-w-4xl mx-auto">
@@ -177,7 +177,7 @@ export default function ArticleReaderClient({
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-surface border border-hairline text-caption font-mono text-steel hover:text-primary transition-all cursor-pointer shadow-xs"
               title="Copy Link to Article"
             >
-              {copied ? <Check size={13} className="text-emerald-500" /> : <Copy size={13} />}
+              {copied ? <Check size={13} className="text-neutral-500" /> : <Copy size={13} />}
               <span>{copied ? "Tautan Disalin!" : "Salin Tautan"}</span>
             </button>
           </div>
@@ -191,7 +191,7 @@ export default function ArticleReaderClient({
             </span>
 
             {blog.featured && (
-              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 text-micro font-mono font-semibold border border-amber-500/20 shadow-xs">
+              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-neutral-500/10 text-neutral-600 dark:text-neutral-400 text-micro font-mono font-semibold border border-neutral-500/20 shadow-xs">
                 <Sparkles size={12} />
                 <span>Featured Milestone</span>
               </span>
