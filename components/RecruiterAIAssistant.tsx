@@ -201,29 +201,29 @@ export default function RecruiterAIAssistant() {
               whileHover={{ scale: 1.04, y: -2 }}
               whileTap={{ scale: 0.96 }}
               onClick={() => setIsOpen(true)}
-              className="group flex items-center gap-3 pl-2.5 pr-4 py-2 rounded-full bg-white/95 text-[#0F172A] shadow-xl hover:shadow-2xl border border-[#E2E8F0] hover:border-[#4F46E5]/50 backdrop-blur-md transition-all duration-300 cursor-pointer select-none"
+              className="group flex items-center gap-3 pl-2.5 pr-4 py-2 rounded-full bg-white/95 text-[#171717] shadow-xl hover:shadow-2xl border border-[#e7e7e7] hover:border-[#535353]/50 backdrop-blur-md transition-all duration-300 cursor-pointer select-none"
             >
               {/* Avatar with beacon */}
-              <div className="relative w-8 h-8 rounded-full overflow-hidden border border-[#E2E8F0] shadow-2xs shrink-0">
+              <div className="relative w-8 h-8 rounded-full overflow-hidden border border-[#e7e7e7] shadow-2xs shrink-0">
                 <Image
                   src="/assets/foto_closeup.jpg"
                   alt="Dareean"
                   fill
                   className="object-cover"
                 />
-                <span className="absolute bottom-0 right-0 w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-white animate-pulse" />
+                <span className="absolute bottom-0 right-0 w-2 h-2 rounded-full bg-neutral-500 ring-2 ring-white animate-pulse" />
               </div>
 
               {/* Text info */}
               <div className="text-left">
-                <div className="text-xs font-bold text-[#0F172A] group-hover:text-[#4F46E5] transition-colors flex items-center gap-1.5 leading-none">
+                <div className="text-xs font-bold text-[#171717] group-hover:text-[#535353] transition-colors flex items-center gap-1.5 leading-none">
                   <span>Ask AI</span>
-                  <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-[#EEF2FF] border border-[#C7D2FE]/60 text-[9px] font-mono font-semibold text-[#4F46E5]">
-                    <Sparkles size={9} className="text-[#4F46E5]" />
+                  <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-[#f2f2f2] border border-[#d3d3d3]/60 text-[9px] font-mono font-semibold text-[#535353]">
+                    <Sparkles size={9} className="text-[#535353]" />
                     <span>Copilot</span>
                   </span>
                 </div>
-                <div className="text-[10px] text-[#64748B] mt-1 leading-none font-medium">
+                <div className="text-[10px] text-[#727272] mt-1 leading-none font-medium">
                   Tanyakan apa saja seputar Dareean
                 </div>
               </div>
@@ -244,31 +244,31 @@ export default function RecruiterAIAssistant() {
               data-lenis-prevent
               onWheel={(e) => e.stopPropagation()}
               onTouchMove={(e) => e.stopPropagation()}
-              className="pointer-events-auto w-full sm:w-[420px] h-[85vh] sm:h-[590px] max-h-[690px] bg-white border border-[#E2E8F0] sm:rounded-2xl rounded-t-2xl shadow-2xl flex flex-col overflow-hidden font-sans overscroll-contain"
+              className="pointer-events-auto w-full sm:w-[420px] h-[85vh] sm:h-[590px] max-h-[690px] bg-white border border-[#e7e7e7] sm:rounded-2xl rounded-t-2xl shadow-2xl flex flex-col overflow-hidden font-sans overscroll-contain"
             >
               {/* Header */}
-              <div className="px-4 py-3.5 bg-[#F8FAFC]/90 border-b border-[#E2E8F0] backdrop-blur-md flex items-center justify-between shrink-0 select-none">
+              <div className="px-4 py-3.5 bg-[#fafafa]/90 border-b border-[#e7e7e7] backdrop-blur-md flex items-center justify-between shrink-0 select-none">
                 <div className="flex items-center gap-3">
-                  <div className="relative w-9 h-9 rounded-full overflow-hidden border border-[#E2E8F0] shrink-0 shadow-2xs">
+                  <div className="relative w-9 h-9 rounded-full overflow-hidden border border-[#e7e7e7] shrink-0 shadow-2xs">
                     <Image
                       src="/assets/foto_closeup.jpg"
                       alt="Dareean Ahmad Raffi"
                       fill
                       className="object-cover"
                     />
-                    <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-white" />
+                    <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-neutral-500 ring-2 ring-white" />
                   </div>
                   <div>
                     <div className="flex items-center gap-1.5">
-                      <h4 className="text-xs font-bold text-[#0F172A] leading-tight">
+                      <h4 className="text-xs font-bold text-[#171717] leading-tight">
                         Dareean AI Copilot
                       </h4>
-                      <span className="px-1.5 py-0.5 rounded bg-[#EEF2FF] border border-[#C7D2FE]/70 text-[#4F46E5] text-[9px] font-mono font-semibold">
+                      <span className="px-1.5 py-0.5 rounded bg-[#f2f2f2] border border-[#d3d3d3]/70 text-[#535353] text-[9px] font-mono font-semibold">
                         Live CMS
                       </span>
                     </div>
-                    <div className="text-[10px] text-[#64748B] flex items-center gap-1 mt-0.5 font-medium">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                    <div className="text-[10px] text-[#727272] flex items-center gap-1 mt-0.5 font-medium">
+                      <span className="w-1.5 h-1.5 rounded-full bg-neutral-500 animate-pulse" />
                       <span>Online · Siap menjawab pertanyaan Anda</span>
                     </div>
                   </div>
@@ -280,7 +280,7 @@ export default function RecruiterAIAssistant() {
                     type="button"
                     onClick={handleResetChat}
                     title="Reset percakapan"
-                    className="p-1.5 rounded-lg text-[#64748B] hover:text-[#0F172A] hover:bg-[#E2E8F0]/50 transition cursor-pointer"
+                    className="p-1.5 rounded-lg text-[#727272] hover:text-[#171717] hover:bg-[#e7e7e7]/50 transition cursor-pointer"
                   >
                     <RotateCcw size={14} />
                   </button>
@@ -288,7 +288,7 @@ export default function RecruiterAIAssistant() {
                     type="button"
                     onClick={() => setIsOpen(false)}
                     title="Tutup AI Copilot"
-                    className="p-1.5 rounded-lg text-[#64748B] hover:text-[#0F172A] hover:bg-[#E2E8F0]/50 transition cursor-pointer"
+                    className="p-1.5 rounded-lg text-[#727272] hover:text-[#171717] hover:bg-[#e7e7e7]/50 transition cursor-pointer"
                   >
                     <X size={16} />
                   </button>
@@ -300,7 +300,7 @@ export default function RecruiterAIAssistant() {
                 data-lenis-prevent
                 onWheel={(e) => e.stopPropagation()}
                 onTouchMove={(e) => e.stopPropagation()}
-                className="flex-1 p-4 overflow-y-auto overscroll-contain space-y-3.5 text-xs text-[#0F172A] bg-white scroll-smooth"
+                className="flex-1 p-4 overflow-y-auto overscroll-contain space-y-3.5 text-xs text-[#171717] bg-white scroll-smooth"
               >
                 {messages.map((msg) => {
                   const isAi = msg.role === "assistant";
@@ -310,7 +310,7 @@ export default function RecruiterAIAssistant() {
                       className={`flex gap-2.5 ${isAi ? "items-start" : "items-end justify-end"}`}
                     >
                       {isAi && (
-                        <div className="w-6 h-6 rounded-full bg-[#EEF2FF] text-[#4F46E5] border border-[#C7D2FE]/70 flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
+                        <div className="w-6 h-6 rounded-full bg-[#f2f2f2] text-[#535353] border border-[#d3d3d3]/70 flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
                           <Bot size={13} />
                         </div>
                       )}
@@ -318,15 +318,15 @@ export default function RecruiterAIAssistant() {
                       <div
                         className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-xs shadow-2xs leading-relaxed ${
                           isAi
-                            ? "bg-[#F8FAFC] border border-[#E2E8F0] text-[#0F172A] rounded-tl-xs"
-                            : "bg-[#4F46E5] text-white rounded-br-xs"
+                            ? "bg-[#fafafa] border border-[#e7e7e7] text-[#171717] rounded-tl-xs"
+                            : "bg-[#535353] text-white rounded-br-xs"
                         }`}
                       >
                         {isAi ? renderFormattedText(msg.content) : msg.content}
 
                         <div
                           className={`text-[9px] mt-1.5 font-mono ${
-                            isAi ? "text-[#94A3B8] text-right" : "text-white/70 text-right"
+                            isAi ? "text-[#a1a1a1] text-right" : "text-white/70 text-right"
                           }`}
                         >
                           {msg.timestamp}
@@ -339,13 +339,13 @@ export default function RecruiterAIAssistant() {
                 {/* AI Typing Indicator */}
                 {isLoading && (
                   <div className="flex items-start gap-2.5">
-                    <div className="w-6 h-6 rounded-full bg-[#EEF2FF] text-[#4F46E5] border border-[#C7D2FE]/70 flex items-center justify-center shrink-0 shadow-2xs">
+                    <div className="w-6 h-6 rounded-full bg-[#f2f2f2] text-[#535353] border border-[#d3d3d3]/70 flex items-center justify-center shrink-0 shadow-2xs">
                       <Bot size={13} />
                     </div>
-                    <div className="px-3.5 py-2.5 rounded-2xl rounded-tl-xs bg-[#F8FAFC] border border-[#E2E8F0] flex items-center gap-1.5 shadow-2xs">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#4F46E5]/60 animate-bounce [animation-delay:-0.3s]" />
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#4F46E5]/60 animate-bounce [animation-delay:-0.15s]" />
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#4F46E5]/60 animate-bounce" />
+                    <div className="px-3.5 py-2.5 rounded-2xl rounded-tl-xs bg-[#fafafa] border border-[#e7e7e7] flex items-center gap-1.5 shadow-2xs">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#535353]/60 animate-bounce [animation-delay:-0.3s]" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#535353]/60 animate-bounce [animation-delay:-0.15s]" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#535353]/60 animate-bounce" />
                     </div>
                   </div>
                 )}
@@ -355,8 +355,8 @@ export default function RecruiterAIAssistant() {
 
               {/* Quick Questions Suggestions */}
               {!hasInteracted && messages.length <= 1 && (
-                <div className="px-3.5 py-2.5 border-t border-[#E2E8F0] bg-[#F8FAFC]">
-                  <div className="text-[10px] font-mono text-[#64748B] font-semibold uppercase tracking-wider mb-1.5 px-0.5">
+                <div className="px-3.5 py-2.5 border-t border-[#e7e7e7] bg-[#fafafa]">
+                  <div className="text-[10px] font-mono text-[#727272] font-semibold uppercase tracking-wider mb-1.5 px-0.5">
                     Pertanyaan Populer Recruiter:
                   </div>
                   <div
@@ -370,7 +370,7 @@ export default function RecruiterAIAssistant() {
                         key={idx}
                         type="button"
                         onClick={() => handleSendMessage(q)}
-                        className="text-[11px] text-left px-3 py-1 rounded-full bg-white border border-[#E2E8F0] hover:border-[#4F46E5]/50 text-[#0F172A] hover:text-[#4F46E5] transition-all cursor-pointer shadow-2xs font-medium"
+                        className="text-[11px] text-left px-3 py-1 rounded-full bg-white border border-[#e7e7e7] hover:border-[#535353]/50 text-[#171717] hover:text-[#535353] transition-all cursor-pointer shadow-2xs font-medium"
                       >
                         {q}
                       </button>
@@ -380,7 +380,7 @@ export default function RecruiterAIAssistant() {
               )}
 
               {/* Input Area */}
-              <div className="p-3 border-t border-[#E2E8F0] bg-[#F8FAFC] backdrop-blur-md">
+              <div className="p-3 border-t border-[#e7e7e7] bg-[#fafafa] backdrop-blur-md">
                 <form
                   onSubmit={(e) => {
                     e.preventDefault();
@@ -395,23 +395,23 @@ export default function RecruiterAIAssistant() {
                     onChange={(e) => setInputValue(e.target.value)}
                     placeholder="Tanya seputar skill, proyek, atau kontak..."
                     disabled={isLoading}
-                    className="flex-1 h-10 px-3.5 rounded-xl bg-white border border-[#E2E8F0] text-xs text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#4F46E5] focus:outline-none transition shadow-2xs"
+                    className="flex-1 h-10 px-3.5 rounded-xl bg-white border border-[#e7e7e7] text-xs text-[#171717] placeholder:text-[#a1a1a1] focus:border-[#535353] focus:outline-none transition shadow-2xs"
                   />
                   <button
                     type="submit"
                     disabled={!inputValue.trim() || isLoading}
-                    className="h-10 w-10 rounded-xl bg-[#4F46E5] hover:bg-[#4338CA] text-white flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer shadow-xs shrink-0"
+                    className="h-10 w-10 rounded-xl bg-[#535353] hover:bg-[#454545] text-white flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer shadow-xs shrink-0"
                     title="Kirim pesan"
                   >
                     <Send size={14} />
                   </button>
                 </form>
 
-                <div className="flex items-center justify-between text-[10px] text-[#64748B] mt-2 px-1">
+                <div className="flex items-center justify-between text-[10px] text-[#727272] mt-2 px-1">
                   <span>Powered by Groq LLM &amp; Live CMS</span>
                   <a
                     href="mailto:dareean.business@gmail.com"
-                    className="hover:text-[#4F46E5] hover:underline flex items-center gap-1 font-medium"
+                    className="hover:text-[#535353] hover:underline flex items-center gap-1 font-medium"
                   >
                     <Mail size={10} />
                     <span>Email Dareean</span>

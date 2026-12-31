@@ -1,39 +1,25 @@
-import Hero from "@/components/Hero";
+import PortfolioHero from "@/components/PortfolioHero";
+import IdCardSection from "@/components/IdCardSection";
+import JourneyTimeline from "@/components/JourneyTimeline";
 import ScrollRevealStatement from "@/components/ScrollRevealStatement";
-import WorkList from "@/components/WorkList";
 import AboutBento from "@/components/AboutBento";
+import Kandidat4 from "@/components/scroll-kandidat/Kandidat4";
 import WritingFeed from "@/components/WritingFeed";
 import Footer from "@/components/Footer";
 import GsapRevealSection from "@/components/GsapRevealSection";
 import { getCMSData } from "@/lib/cms";
-import { Project } from "@/lib/data";
 
 export const dynamic = "force-dynamic";
 
 export default async function Home() {
   const cmsData = await getCMSData();
 
-  // Map CMS projects to Project type for WorkList
-  const featuredProjects: Project[] = (cmsData.projects || [])
-    .filter((p) => p.featured)
-    .map((p) => ({
-      id: p.id,
-      title: p.title,
-      slug: p.slug,
-      category: p.category,
-      year: String(p.year),
-      image: p.image,
-      link: p.link,
-      featured: p.featured,
-      description: p.description,
-      technologies: p.technologies,
-      metrics: p.metrics,
-    }));
-
   return (
-    <main className="min-h-screen relative overflow-x-hidden">
+    <main className="min-h-screen relative bg-white [overflow-x:clip]">
+      {/* overflow-x clip (bukan hidden) supaya sticky Kandidat4 tidak patah */}
+      <style>{`html,body{overflow-x:clip !important}`}</style>
       {/* Hero Section — dynamic statement & 3 core pillars */}
-      <Hero heroData={cmsData.hero} />
+      <PortfolioHero />
 
       {/* Scroll Text Reveal Narrative — dynamic narrative ethos */}
       <GsapRevealSection yOffset={24} duration={0.7}>
@@ -43,10 +29,9 @@ export default async function Home() {
       {/* Section Divider */}
       <div className="section-divider mx-auto max-w-5xl" />
 
-      {/* Selected Work — dynamic featured projects */}
-      <GsapRevealSection id="work" yOffset={30} duration={0.8} className="py-section-sm md:py-section">
-        <WorkList projects={featuredProjects} />
-      </GsapRevealSection>
+      {/* Karya — kandidat 4 pilihan user (31 Des 2026): typography zoom
+          + expanding panel ala @kopp, hitam putih */}
+      <Kandidat4 />
 
       {/* Section Divider */}
       <div className="section-divider mx-auto max-w-5xl" />
@@ -54,6 +39,14 @@ export default async function Home() {
       {/* About & Tech Bento Grid — dynamic portrait, bio, community & tech stack */}
       <GsapRevealSection yOffset={30} duration={0.8}>
         <AboutBento aboutData={cmsData.about} />
+      </GsapRevealSection>
+
+      {/* Kartu ID gantung Lightswind — tambahan di atas konsep awal */}
+      <IdCardSection />
+
+      {/* Journey timeline */}
+      <GsapRevealSection yOffset={30} duration={0.8}>
+        <JourneyTimeline />
       </GsapRevealSection>
 
       {/* Section Divider */}
