@@ -5,6 +5,7 @@ import ScrollRevealStatement from "@/components/ScrollRevealStatement";
 import AboutBento from "@/components/AboutBento";
 import Kandidat4 from "@/components/scroll-kandidat/Kandidat4";
 import KaryaA from "@/components/karya-kandidat/KaryaA";
+import PrestasiSection from "@/components/PrestasiSection";
 import WritingFeed from "@/components/WritingFeed";
 import Footer from "@/components/Footer";
 import GsapRevealSection from "@/components/GsapRevealSection";
@@ -35,6 +36,12 @@ export default async function Home() {
           grid editorial aksen biru elektrik, thumbnail proyek nyata */}
       <Kandidat4 titleOnly />
       <KaryaA />
+
+      {/* Prestasi kandidat 1 pilihan user (31 Des 2026): dinding bukti
+          sertifikat dan foto prestasi asli, panel hitam aksen biru */}
+      <GsapRevealSection yOffset={30} duration={0.8}>
+        <PrestasiSection />
+      </GsapRevealSection>
 
       {/* Section Divider */}
       <div className="section-divider mx-auto max-w-5xl" />

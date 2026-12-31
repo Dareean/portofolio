@@ -32,7 +32,8 @@ export default function PortfolioHero() {
         <span className="ml-auto flex gap-4 text-sm font-semibold text-neutral-600 md:gap-5">
           <a className="py-2 hover:text-black" href="#about">Tentang</a>
           <a className="py-2 hover:text-black" href="#work">Karya</a>
-          <a className="hidden py-2 hover:text-black sm:block" href="#writing">Tulisan</a>
+          <a className="py-2 hover:text-black" href="#prestasi">Prestasi</a>
+          <a className="hidden py-2 hover:text-black md:block" href="#writing">Tulisan</a>
           <a className="py-2 hover:text-black" href="#kontak">Kontak</a>
         </span>
       </nav>
