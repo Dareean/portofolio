@@ -120,7 +120,7 @@ export default function GridSnapCursor() {
       ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
       let alive = false;
 
-      for (const [key, cell] of cells) {
+      for (const [key, cell] of Array.from(cells.entries())) {
         const age = now - cell.born;
         if (age > cell.life) { cells.delete(key); continue; }
         alive = true;
