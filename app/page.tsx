@@ -32,8 +32,8 @@ export default async function Home() {
           seragam, pixel sudut hover, burst klik, tanpa senter */}
       <WorkSection />
 
-      {/* Prestasi kandidat 1 pilihan user (31 Des 2026): dinding bukti
-          sertifikat dan foto prestasi asli, panel hitam aksen biru */}
+      {/* Achievements konsep 1 pilihan user (2 Jan 2027): Museum Wall
+          + Lightbox, sertifikat asli berbingkai, klik membuka besar */}
       <PrestasiSection />
 
       {/* Section Divider */}
