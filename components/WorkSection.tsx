@@ -90,7 +90,7 @@ export default function WorkSection() {
     if (armed !== i) { e.preventDefault(); setArmed(i); }
   };
   return (
-    <section id="karya" className="bg-white px-5 py-16 sm:px-6 md:py-24">
+    <section id="work" className="bg-white px-5 py-16 sm:px-6 md:py-24">
       <style>{CSS}</style>
       <div className="mx-auto max-w-6xl">
         <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#2563eb]">{pick("My Work", "Karya Saya")}</p>

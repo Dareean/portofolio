@@ -17,6 +17,7 @@ function SiteHeader() {
   /* Urutan nav sama dengan urutan halaman: Work, Achievements,
      About, Writing, Contact (perbaikan UX 2 Jan 2027). */
   const links = [
+    { href: "#experience", label: pick("Experience", "Pengalaman") },
     { href: "#work", label: pick("Work", "Karya") },
     { href: "#prestasi", label: pick("Achievements", "Prestasi") },
     { href: "#about", label: pick("About", "Tentang") },

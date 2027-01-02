@@ -142,21 +142,21 @@ function BlockySky({ progress, mode }: { progress: MotionValue<number>; mode: Bl
   }, [mode]);
   return <canvas ref={ref} aria-hidden className="pointer-events-none absolute inset-0 h-full w-full" />;
 }
-function WorkOpener() {
+function ExperienceOpener() {
   const { pick } = useLang();
   return (
     <div className="mx-auto w-full max-w-6xl text-center">
       <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#2563eb]">
-        {pick("My Work", "Karya Saya")}
+        {pick("Experience", "Pengalaman")}
       </p>
-      <h2 className="mt-3 text-[18vw] font-extrabold leading-none tracking-tight text-black md:text-[11rem]">
-        {pick("WORK", "KARYA")}
+      <h2 className="mt-3 text-[12.5vw] font-extrabold leading-none tracking-tight text-black md:text-[8.5rem]">
+        {pick("EXPERIENCE", "PENGALAMAN")}
       </h2>
       <div className="mx-auto mt-6 h-[3px] w-full max-w-3xl bg-[#2563eb]" />
       <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-neutral-600 md:text-lg">
         {pick(
-          "Tools people actually use, built with the people who use them.",
-          "Alat yang benar-benar dipakai orang, dibangun bersama orang yang memakainya."
+          "Leadership, building, competitions — the roles behind the work.",
+          "Kepemimpinan, membangun, lomba — peran di balik karyanya."
         )}
       </p>
     </div>
@@ -179,8 +179,8 @@ export default function CloudToWork() {
   const contentY = useTransform(p, [0.30, 0.52], [26, 0], { ease: EASE_WIPE });
   if (reduce) {
     return (
-      <section id="work" className="relative z-10 flex items-center bg-white px-5 py-24 text-black">
-        <WorkOpener />
+      <section id="experience" className="relative z-10 flex items-center bg-white px-5 py-24 text-black">
+        <ExperienceOpener />
       </section>
     );
   }
@@ -189,12 +189,12 @@ export default function CloudToWork() {
      grid Work di bawahnya. Tanpa jeda berhenti. */
   return (
     <div ref={ref} className="relative z-10 -mt-[150vh] h-[150vh]">
-      <section id="work" className="sticky top-0 flex h-dvh items-center overflow-hidden px-5 text-black">
+      <section id="experience" className="sticky top-0 flex h-dvh items-center overflow-hidden px-5 text-black">
         <motion.div
           style={{ opacity: contentOpacity, y: contentY }}
           className="absolute inset-0 flex items-center bg-white px-5 will-change-transform"
         >
-          <WorkOpener />
+          <ExperienceOpener />
         </motion.div>
         <BlockySky progress={p} mode="cloud" />
       </section>

@@ -1,6 +1,7 @@
 import AndreasSection from "@/components/andreas/AndreasSection";
 import IdCardSection from "@/components/IdCardSection";
 import AboutBento from "@/components/AboutBento";
+import ExperienceSection from "@/components/ExperienceSection";
 import WorkSection from "@/components/WorkSection";
 import PrestasiSection from "@/components/PrestasiSection";
 import WritingFeed from "@/components/WritingFeed";
@@ -26,6 +27,11 @@ export default async function Home() {
 
       {/* Sisa halaman di atas hero fixed Andreas (z-0) */}
       <div className="relative z-10 bg-white">
+
+      {/* Experience khusus sebelum Work (keputusan user 2 Jan 2027
+          malam): jabatan, lomba, SEED, urut terbaru dulu, teks
+          mengalir natural tanpa card, visual + tautan media. */}
+      <ExperienceSection />
 
       {/* Karya — pembukanya transisi awan blocky di atas, lalu Work
           varian 4 Lengan L Pixel pilihan user (2 Jan 2027): cover
