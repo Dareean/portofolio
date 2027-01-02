@@ -2,6 +2,7 @@ import AndreasSection from "@/components/andreas/AndreasSection";
 import IdCardSection from "@/components/IdCardSection";
 import AboutBento from "@/components/AboutBento";
 import WorkSection from "@/components/WorkSection";
+import CaseStudySection from "@/components/CaseStudySection";
 import PrestasiSection from "@/components/PrestasiSection";
 import WritingFeed from "@/components/WritingFeed";
 import Footer from "@/components/Footer";
@@ -31,6 +32,11 @@ export default async function Home() {
           varian 4 Lengan L Pixel pilihan user (2 Jan 2027): cover
           seragam, pixel sudut hover, burst klik, tanpa senter */}
       <WorkSection />
+
+      {/* Case study kandidat 3 Animated Edges pilihan user (2 Jan 2027):
+          cerita I-FEST + BanuaManu seperti berita, tepi pixel tumbuh
+          saat scroll, tipografi sama halaman utama. Hero tidak disentuh. */}
+      <CaseStudySection />
 
       {/* Achievements konsep 1 pilihan user (2 Jan 2027): Museum Wall
           + Lightbox, sertifikat asli berbingkai, klik membuka besar */}
