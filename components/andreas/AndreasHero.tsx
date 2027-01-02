@@ -6,7 +6,7 @@
    baris kedua diketik, menuju posisi tile pixel
    slogan dan tiba tepat saat giliran ketik tile (progress
    SLOT_AT), paragraf menyusul kata per kata 0.70-0.82, lalu
-   transisi awan blocky DecisionLog menutup. Text stabil, tanpa
+   transisi awan blocky langsung membuka Work. Text stabil, tanpa
    skew velocity. */
 import { useEffect, useRef, useState } from "react";
 import {
@@ -300,7 +300,7 @@ function AnimatedHero() {
   const slotShadow = useTransform(slotGlow, (v) => `0 0 ${v.toFixed(1)}px rgba(47,134,255,0.55)`);
 
   const hintOpacity = useTransform(p, [0, 0.06], [1, 0]);
-  /* sambungan ke Decision Log: kandidat transisi (page.tsx) menutup
+  /* sambungan ke Work: transisi awan blocky menutup
      hero; hero sendiri hanya mengecil sangat tipis di belakang blok,
      tidak ada panel/card naik dan tidak ada redup paksa. */
   const stageScale = useTransform(p, [0.66, 0.80], [1, 0.97], { ease: EASE_IN });
@@ -361,7 +361,7 @@ function AnimatedHero() {
             </span>
           </h2>
           <p className="mx-auto mt-7 max-w-xl text-base leading-relaxed text-neutral-600 md:text-lg">
-            <ScrollWords progress={p} text="Every version kept, every decision written down. The work below shows its thinking, not only its final frame." />
+            <ScrollWords progress={p} text="The work below is where the stories landed: tools people actually use." />
           </p>
         </motion.div>
 

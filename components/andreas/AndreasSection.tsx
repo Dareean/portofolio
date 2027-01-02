@@ -2,10 +2,11 @@
 
 /* Pembuka halaman utama konsep Andreas (2 Jan 2027): header tetap
    Dareean + nav + toggle EN/ID dari hero lama, hero langit blocky
-   dengan slogan scroll typing tersinkron, lalu Decision Log
-   ditutup transisi Kandidat 12 Awan Blocky Melayang. */
+   dengan slogan scroll typing tersinkron, lalu transisi
+   Kandidat 12 Awan Blocky Melayang langsung membuka Work
+   (Decision Log dihapus 2 Jan 2027). */
 import AndreasHero from "./AndreasHero";
-import DecisionLog from "./DecisionLog";
+import CloudToWork from "./CloudToWork";
 import { logoImg } from "@/components/leeward/images";
 import { useLang, LangToggle } from "@/lib/i18n";
 
@@ -37,7 +38,7 @@ export default function AndreasSection() {
     <>
       <SiteHeader />
       <AndreasHero />
-      <DecisionLog />
+      <CloudToWork />
     </>
   );
 }

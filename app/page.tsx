@@ -1,7 +1,6 @@
 import AndreasSection from "@/components/andreas/AndreasSection";
 import IdCardSection from "@/components/IdCardSection";
 import AboutBento from "@/components/AboutBento";
-import Kandidat4 from "@/components/scroll-kandidat/Kandidat4";
 import WorkSection from "@/components/WorkSection";
 import PrestasiSection from "@/components/PrestasiSection";
 import WritingFeed from "@/components/WritingFeed";
@@ -20,18 +19,17 @@ export default async function Home() {
       <style>{`html,body{overflow-x:clip !important}`}</style>
       {/* Pembuka konsep Andreas pilihan user (2 Jan 2027): hero
           langit blocky, slogan scroll typing tersinkron dengan
-          tile berkumpul, Decision Log transisi Awan Blocky
-          Melayang (kandidat 12). Bagian Perjalanan sudah dihapus. */}
+          tile berkumpul, transisi Awan Blocky Melayang
+          (kandidat 12) langsung membuka Work. Decision Log dan
+          Perjalanan sudah dihapus. */}
       <AndreasSection />
 
       {/* Sisa halaman di atas hero fixed Andreas (z-0) */}
       <div className="relative z-10 bg-white">
 
-      {/* Karya — transisi typography zoom kandidat 4 ala @kopp sebagai
-          pembuka, lalu Work varian 4 Lengan L Pixel pilihan user
-          (2 Jan 2027): cover seragam, pixel sudut hover, burst klik,
-          tanpa efek senter */}
-      <Kandidat4 titleOnly />
+      {/* Karya — pembukanya transisi awan blocky di atas, lalu Work
+          varian 4 Lengan L Pixel pilihan user (2 Jan 2027): cover
+          seragam, pixel sudut hover, burst klik, tanpa senter */}
       <WorkSection />
 
       {/* Prestasi kandidat 1 pilihan user (31 Des 2026): dinding bukti
