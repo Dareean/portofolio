@@ -171,8 +171,8 @@ function BlockySky({ progress, mode }: { progress: MotionValue<number>; mode: Bl
     const draw = () => {
       const p = pRef.current;
       ctx.clearRect(0, 0, w, h);
-      const coverPhase = bSeg(p, 0.40, 0.64);
-      const openPhase = bSeg(p, 0.72, 0.90);
+      const coverPhase = bSeg(p, 0, 0.36);
+      const openPhase = bSeg(p, 0.42, 0.72);
       if (coverPhase > 0 && openPhase < 1) {
         for (const tile of tiles) {
           const c = bEaseOut(bSeg(coverPhase, tile.coverT * 0.82, tile.coverT * 0.82 + 0.18));
@@ -210,13 +210,13 @@ export default function DecisionLog() {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const p = useSpring(scrollYProgress, { stiffness: 60, damping: 22, mass: 0.5, restDelta: 0.0004 });
-  const contentOpacity = useTransform(p, [0.60, 0.68], [0, 1]);
-  const contentY = useTransform(p, [0.64, 0.84], [26, 0], { ease: EASE_WIPE });
+  const contentOpacity = useTransform(p, [0.28, 0.38], [0, 1]);
+  const contentY = useTransform(p, [0.30, 0.52], [26, 0], { ease: EASE_WIPE });
   const [interactive, setInteractive] = useState(false);
-  useMotionValueEvent(p, "change", (v) => setInteractive(v > 0.82));
+  useMotionValueEvent(p, "change", (v) => setInteractive(v > 0.66));
   if (reduce) {
     return (
-      <section className="relative z-10 flex min-h-svh items-center bg-[#0a0a0a] px-5 py-16 text-white">
+      <section className="relative z-10 flex min-h-dvh items-center bg-[#0a0a0a] px-5 py-16 text-white">
         <DecisionLogContent />
       </section>
     );
@@ -225,10 +225,10 @@ export default function DecisionLog() {
      transisi awan blocky membuka log, lalu lepas dan scroll
      pergi alami membuka section berikutnya. */
   return (
-    <div ref={ref} className="relative z-10 -mt-[190vh] h-[260vh]">
+    <div ref={ref} className="relative z-10 -mt-[160vh] h-[170vh]">
       <section
         style={{ pointerEvents: interactive ? "auto" : "none" }}
-        className="sticky top-0 flex h-svh items-center overflow-hidden px-5 text-white"
+        className="sticky top-0 flex h-dvh items-center overflow-hidden px-5 text-white"
       >
         <motion.div
           style={{ opacity: contentOpacity, y: contentY }}

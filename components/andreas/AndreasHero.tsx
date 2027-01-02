@@ -73,7 +73,7 @@ function makeTiles(w: number, h: number): Tile[] {
       r: sr + (255 - sr) * cw, g: sg + (255 - sg) * cw, b: sb + (255 - sb) * cw,
       alpha,
       enter: 0.05 + (1 - edge) * 0.55 + n * 0.3,
-      start: 0.34 + (1 - edge) * 0.10 + n * 0.06,
+      start: 0.20 + (1 - edge) * 0.08 + n * 0.06,
       arc: (n - 0.5) * 130,
       spin: (n - 0.5) * 1.9,
       phase: n * Math.PI * 2,
@@ -86,8 +86,8 @@ function makeTiles(w: number, h: number): Tile[] {
    mengikuti progress scroll, bukan fade utuh. Rentang ketik
    TYPE_START..TYPE_END dari progress hero; scroll balik menghapus
    huruf dengan urutan terbalik, caret menempel di ujung ketikan. --- */
-const TYPE_START = 0.30;
-const TYPE_END = 0.70;
+const TYPE_START = 0.16;
+const TYPE_END = 0.56;
 const LINE1 = "Bringing stories";
 const LINE2_PRE = "to life one single";
 const LINE2_POST = " pixel at a time";
@@ -239,7 +239,7 @@ function TypedText({ progress, text, offset, frontier }: {
 function ScrollWord({ progress, index, total, word }: {
   progress: MotionValue<number>; index: number; total: number; word: string;
 }) {
-  const start = 0.70 + (index / total) * 0.10;
+  const start = 0.56 + (index / total) * 0.08;
   const opacity = useTransform(progress, [start, start + 0.035], [0, 1]);
   const y = useTransform(progress, [start, start + 0.04], [14, 0], { ease: EASE_OUT });
   return (
@@ -255,7 +255,7 @@ function ScrollWords({ progress, text }: { progress: MotionValue<number>; text: 
 
 function StaticHero() {
   return (
-    <section className="relative flex min-h-svh flex-col items-center justify-center overflow-hidden bg-white px-5 text-center">
+    <section className="relative flex min-h-dvh flex-col items-center justify-center overflow-hidden bg-white px-5 text-center">
       <div aria-hidden className="absolute inset-0 border-[18px] border-[#2f86ff] md:border-[28px]" />
       <p className="relative text-sm font-bold uppercase tracking-[0.22em] text-neutral-500">Dareean · Portfolio</p>
       <h1 style={{ fontFamily: SERIF }} className="relative mt-4 max-w-5xl text-5xl font-normal italic leading-[0.98] tracking-tight md:text-8xl">
@@ -274,13 +274,13 @@ function AnimatedHero() {
   const slotRef = useRef<HTMLSpanElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   /* inertia: progress nyata dilewatkan spring -> scrub terasa berlag halus */
-  const p = useSpring(scrollYProgress, { stiffness: 52, damping: 21, mass: 0.55, restDelta: 0.0004 });
+  const p = useSpring(scrollYProgress, { stiffness: 90, damping: 26, mass: 0.55, restDelta: 0.0004 });
   /* text stabil: TANPA skew velocity (user 2 Jan 2027 — goyang kanan kiri) */
 
-  const firstOpacity = useTransform(p, [0.10, 0.30], [1, 0], { ease: EASE_IN });
-  const firstY = useTransform(p, [0.08, 0.30], [0, -84], { ease: EASE_IN });
-  const firstScale = useTransform(p, [0.08, 0.30], [1, 0.93], { ease: EASE_IN });
-  const firstBlur = useTransform(p, [0.12, 0.28], [0, 6]);
+  const firstOpacity = useTransform(p, [0, 0.18], [1, 0], { ease: EASE_IN });
+  const firstY = useTransform(p, [0, 0.18], [0, -84], { ease: EASE_IN });
+  const firstScale = useTransform(p, [0, 0.18], [1, 0.93], { ease: EASE_IN });
+  const firstBlur = useTransform(p, [0.04, 0.16], [0, 6]);
   const firstFilter = useTransform(firstBlur, (v) => `blur(${v.toFixed(2)}px)`);
 
   /* frontier ketikan: berapa huruf sudah terketik pada progress ini.
@@ -290,7 +290,7 @@ function AnimatedHero() {
     const n = Math.round(clamp01((v - TYPE_START) / (TYPE_END - TYPE_START)) * TYPE_TOTAL);
     setFrontier((prev) => (prev === n ? prev : n));
   });
-  const secondY = useTransform(p, [0.28, 0.46], [44, 0], { ease: EASE_OUT });
+  const secondY = useTransform(p, [0.12, 0.30], [44, 0], { ease: EASE_OUT });
   /* tile mendarat tepat saat giliran ketiknya tiba (unit ke-SLOT_INDEX) */
   const slotAt = SLOT_AT;
   const slotScale = useTransform(p, [slotAt - 0.012, slotAt + 0.045], [0.15, 1], { ease: EASE_BACK });
@@ -299,20 +299,20 @@ function AnimatedHero() {
   const slotGlow = useTransform(p, [slotAt + 0.04, slotAt + 0.12, 0.9], [0, 26, 10]);
   const slotShadow = useTransform(slotGlow, (v) => `0 0 ${v.toFixed(1)}px rgba(47,134,255,0.55)`);
 
-  const hintOpacity = useTransform(p, [0, 0.14], [1, 0]);
+  const hintOpacity = useTransform(p, [0, 0.06], [1, 0]);
   /* sambungan ke Decision Log: kandidat transisi (page.tsx) menutup
      hero; hero sendiri hanya mengecil sangat tipis di belakang blok,
      tidak ada panel/card naik dan tidak ada redup paksa. */
-  const stageScale = useTransform(p, [0.84, 0.97], [1, 0.97], { ease: EASE_IN });
+  const stageScale = useTransform(p, [0.66, 0.80], [1, 0.97], { ease: EASE_IN });
   /* hero tetap hidup di belakang tile blocky sampai tertutup penuh;
      section berikutnya (z-10) yang menutupinya, bukan fade paksa */
   const stageOpacity = useTransform(p, [0.96, 1], [1, 1]);
 
   return (
-    <div ref={ref} className="relative h-[290vh] bg-white">
+    <div ref={ref} className="relative h-[260vh] bg-white">
       <motion.section
         style={{ scale: stageScale, opacity: stageOpacity }}
-        className="pointer-events-none fixed inset-0 z-0 flex h-svh flex-col items-center justify-center overflow-hidden bg-white px-5 text-center will-change-transform"
+        className="pointer-events-none fixed inset-0 z-0 flex h-dvh flex-col items-center justify-center overflow-hidden bg-white px-5 text-center will-change-transform"
       >
         <SkyCanvas progress={p} slotRef={slotRef} />
         <motion.div style={{ opacity: firstOpacity, y: firstY, scale: firstScale, filter: firstFilter }} className="relative z-10 will-change-transform">
