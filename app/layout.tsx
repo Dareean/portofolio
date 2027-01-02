@@ -22,9 +22,34 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Dareean Mardin — Portfolio",
+  metadataBase: new URL("https://www.dmardin.id"),
+  title: {
+    default: "Dareean Mardin — Portfolio",
+    template: "%s · Dareean Mardin",
+  },
   description:
-    "I build full-stack web platforms and data dashboards — turning complex data and real-world problems into software people actually use.",
+    "Dareean Ahmad Raffi Mardin, Informatics Engineering student at UNTAD. UI/UX and front-end product builder: I-FEST 2026, BanuaManu smart coop, Saudagro, and tools people actually use.",
+  keywords: ["Dareean Mardin", "portfolio", "UI/UX", "front-end", "UNTAD", "I-FEST", "BanuaManu", "Saudagro"],
+  authors: [{ name: "Dareean Ahmad Raffi Mardin", url: "https://www.dmardin.id" }],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "https://www.dmardin.id/",
+    siteName: "Dareean Mardin — Portfolio",
+    title: "Dareean Mardin — Bringing stories to life one single pixel at a time",
+    description:
+      "Informatics Engineering student at UNTAD building UI/UX and front-end products with people: I-FEST 2026, BanuaManu, Saudagro, LARAS.",
+    images: [{ url: "/assets/dareean_web.png", alt: "Dareean Mardin portfolio" }],
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Dareean Mardin — Portfolio",
+    description:
+      "UI/UX and front-end product builder. I-FEST 2026, BanuaManu smart coop, Saudagro, LARAS.",
+    images: ["/assets/dareean_web.png"],
+  },
+  robots: { index: true, follow: true },
   icons: {
     icon: "/assets/logo_lambang_dareean.png",
     apple: "/assets/logo_lambang_dareean.png",

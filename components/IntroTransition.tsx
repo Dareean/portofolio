@@ -197,7 +197,7 @@ export default function IntroTransition() {
           <Image
             data-logo
             src="/assets/logo_lambang_dareean.png"
-            alt=""
+            alt="Logo kubus Dareean"
             width={284}
             height={277}
             priority

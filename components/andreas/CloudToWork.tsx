@@ -4,7 +4,7 @@
    permintaan user 2 Jan 2027: tile awan blocky satu bahasa
    visual dengan hero menutup slogan lalu membuka pembuka Work;
    scroll balik membalikkan. */
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   motion, useReducedMotion, useScroll, useSpring, useTransform,
   useMotionValueEvent, cubicBezier, MotionValue,
@@ -164,7 +164,12 @@ function WorkOpener() {
 }
 
 export default function CloudToWork() {
-  const reduce = useReducedMotion();
+  const reduceMotion = useReducedMotion();
+  /* Sama seperti AndreasHero: server tidak tahu reduced-motion,
+     tukar ke statis sesudah mount agar hidrasi tidak error. */
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => { setMounted(true); }, []);
+  const reduce = mounted && reduceMotion;
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const p = useSpring(scrollYProgress, { stiffness: 60, damping: 22, mass: 0.5, restDelta: 0.0004 });

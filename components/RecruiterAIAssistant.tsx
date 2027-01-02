@@ -204,7 +204,7 @@ export default function RecruiterAIAssistant() {
   return (
     <>
       {/* ── FLOATING TRIGGER BADGE ── */}
-      <div className="fixed bottom-6 right-6 z-40 font-sans">
+      <div className="fixed bottom-4 right-4 z-40 font-sans sm:bottom-6 sm:right-6">
         <AnimatePresence>
           {!isOpen && (
             <motion.button
@@ -215,13 +215,13 @@ export default function RecruiterAIAssistant() {
               whileHover={{ scale: 1.04, y: -2 }}
               whileTap={{ scale: 0.96 }}
               onClick={() => setIsOpen(true)}
-              className="group flex items-center gap-3 pl-2.5 pr-4 py-2 rounded-full bg-white/95 text-[#171717] shadow-xl hover:shadow-2xl border border-[#e7e7e7] hover:border-[#535353]/50 backdrop-blur-md transition-all duration-300 cursor-pointer select-none"
+              className="group flex items-center gap-3 p-1.5 sm:pl-2.5 sm:pr-4 sm:py-2 rounded-full bg-white/95 text-[#171717] shadow-xl hover:shadow-2xl border border-[#e7e7e7] hover:border-[#535353]/50 backdrop-blur-md transition-all duration-300 cursor-pointer select-none"
             >
               {/* Avatar with beacon */}
               <div className="relative w-8 h-8 rounded-full overflow-hidden border border-[#e7e7e7] shadow-2xs shrink-0">
                 <Image
                   src="/assets/foto_closeup.jpg"
-                  alt="Dareean"
+                  alt="Dareean Ahmad Raffi Mardin"
                   fill
                   className="object-cover"
                 />
@@ -229,7 +229,7 @@ export default function RecruiterAIAssistant() {
               </div>
 
               {/* Text info */}
-              <div className="text-left">
+              <div className="hidden text-left sm:block">
                 <div className="text-xs font-bold text-[#171717] group-hover:text-[#535353] transition-colors flex items-center gap-1.5 leading-none">
                   <span>Ask AI</span>
                   <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-[#f2f2f2] border border-[#d3d3d3]/60 text-[9px] font-mono font-semibold text-[#535353]">

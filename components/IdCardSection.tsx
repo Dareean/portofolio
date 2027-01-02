@@ -62,7 +62,7 @@ export default function IdCardSection() {
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white shadow-inner overflow-hidden shrink-0">
               <Image
                 src="/assets/logo_lambang_dareean.png"
-                alt=""
+                alt="Logo kubus Dareean"
                 width={26}
                 height={26}
                 draggable={false}

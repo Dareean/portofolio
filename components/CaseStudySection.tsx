@@ -1,5 +1,5 @@
 "use client";
-import { useRef } from "react";
+import { useRef, useEffect, useState } from "react";
 import {
   motion, useReducedMotion, useScroll, useTransform,
   type MotionValue,
@@ -112,7 +112,10 @@ function EdgeTile({ p, order, tall }: { p: MotionValue<number>; order: number; t
 }
 function PixelEdge({ flip = false }: { flip?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
+  const reduceMotion = useReducedMotion();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => { setMounted(true); }, []);
+  const reduce = mounted && reduceMotion;
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 95%", "start 45%"] });
   const N = 36;
   return (

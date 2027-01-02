@@ -129,7 +129,7 @@ export default function AboutBento({ aboutData }: AboutBentoProps) {
   };
 
   const portrait = aboutData?.portraitImage || "/assets/foto_closeup.jpg";
-  const name = aboutData?.fullName || "Dareean Ahmad Raffi";
+  const name = aboutData?.fullName || "Dareean Ahmad Raffi Mardin";
   const roleTag = pick("Informatics Engineering Student · Full-stack Developer", aboutData?.roleTag || "Mahasiswa Teknik Informatika · Full-stack Developer");
   const location = pick("Central Sulawesi, Indonesia", aboutData?.locationText || "Sulawesi Tengah, Indonesia");
   const philosophyHeading = pick("From pixels to people, but the road is not straight.", aboutData?.philosophyHeading || "Dari piksel ke orang, tapi jalannya tidak lurus.");
@@ -309,7 +309,7 @@ export default function AboutBento({ aboutData }: AboutBentoProps) {
             </div>
 
             <p className="text-caption text-slate mt-6 leading-relaxed">
-              {pick("Open for remote engineering roles and open-source initiatives.", "Terbuka untuk peran engineering remote dan inisiatif open-source.")}
+              {pick("Focus: UI/UX and front-end product building. Open to internships, part-time, and freelance product work alongside my studies, remote from GMT+8. Replies usually within a few days.", "Fokus: UI/UX dan front-end product building. Terbuka untuk magang, part-time, dan freelance produk sambil kuliah, remote dari GMT+8. Balasan biasanya dalam beberapa hari.")}
             </p>
           </motion.div>
 

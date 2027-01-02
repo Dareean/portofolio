@@ -7,7 +7,7 @@
    awan pixel melayang, drift idle tile diperkuat. Prinsip motion
    dari reel @charles.unemployed (particles) + @kopp (pixel
    dissolve), kode sendiri. Logo kubus apa adanya. */
-import { useMemo } from "react";
+import { useMemo, useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { useLang } from "@/lib/i18n";
 
@@ -99,7 +99,10 @@ function Cloud({ reduce }: { reduce: boolean }) {
 }
 
 export default function Footer({ siteData }: FooterProps) {
-  const reduce = useReducedMotion();
+  const reduceMotion = useReducedMotion();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => { setMounted(true); }, []);
+  const reduce = mounted && reduceMotion;
   const { pick } = useLang();
   const year = new Date().getFullYear();
 

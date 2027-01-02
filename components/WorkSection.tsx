@@ -2,7 +2,7 @@
 /* Work pilihan user 2 Jan 2027: varian 4 Lengan L Pixel.
    Cover thumbnail seragam, hover/fokus merakit pixel sudut,
    klik/sentuh ledakan pixel. Tanpa efek senter/spotlight. */
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { KARYA } from "@/components/karya-kandidat/data";
 import { WORK_COVERS } from "@/components/work-covers";
@@ -12,9 +12,9 @@ const BLUES = ["#1d4ed8", "#2563eb", "#3b82f6", "#60a5fa", "#93c5fd"];
 const CSS = `
 @keyframes wk-burst{0%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.3) rotate(90deg)}}
 .wk-card .wk-piece{opacity:0;transition:all .42s cubic-bezier(.2,1.35,.35,1)}
-.wk-card:hover .wk-piece,.wk-card:focus-visible .wk-piece{opacity:1;transform:translate(0,0) scale(1)!important}
+.wk-card:hover .wk-piece,.wk-card:focus-within .wk-piece{opacity:1;transform:translate(0,0) scale(1)!important}
 .wk-card img.wk-cover{filter:grayscale(.55) brightness(.97);transition:filter .4s ease,transform .5s ease}
-.wk-card:hover img.wk-cover,.wk-card:focus-visible img.wk-cover{filter:grayscale(0);transform:scale(1.03)}
+.wk-card:hover img.wk-cover,.wk-card:focus-within img.wk-cover{filter:grayscale(0);transform:scale(1.03)}
 @media (prefers-reduced-motion: reduce){.wk-card *{animation:none!important;transition:none!important}}
 `;
 const CORNERS = [
@@ -63,7 +63,10 @@ function Overlay() {
 
 export default function WorkSection() {
   const { pick } = useLang();
-  const reduce = useReducedMotion();
+  const reduceMotion = useReducedMotion();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => { setMounted(true); }, []);
+  const reduce = mounted && reduceMotion;
   const [bursts, setBursts] = useState<Record<number, number>>({});
   return (
     <section id="karya" className="bg-white px-5 py-16 sm:px-6 md:py-24">
@@ -75,30 +78,53 @@ export default function WorkSection() {
         </h2>
         <div className="mt-12 grid gap-9 sm:grid-cols-2 lg:grid-cols-3">
           {KARYA.map((k, i) => {
-            const title = pick(k.title, (k as { titleId?: string }).titleId ?? k.title);
+            const title = pick(k.title, k.titleId ?? k.title);
+            const external = k.href.startsWith("http");
             return (
-              <motion.button
+              <motion.article
                 key={k.title}
-                type="button"
-                onClick={() => setBursts((b) => ({ ...b, [i]: Date.now() }))}
                 initial={reduce ? false : { opacity: 0, y: 36 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.55, delay: (i % 3) * 0.1, ease: [0.22, 1, 0.36, 1] }}
-                className="wk-card group relative block text-left outline-none transition-transform duration-300 hover:-translate-y-1 focus-visible:-translate-y-1"
-                aria-label={title}
+                className="wk-card group relative block text-left transition-transform duration-300 hover:-translate-y-1 focus-within:-translate-y-1"
               >
-                <span className="relative block">
+                <a
+                  href={k.href}
+                  {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  onClick={() => setBursts((b) => ({ ...b, [i]: Date.now() }))}
+                  className="relative block rounded-2xl outline-none focus-visible:ring-4 focus-visible:ring-[#2563eb]/50"
+                  aria-label={`${title} — ${pick(k.hrefLabel, k.hrefLabelId)}`}
+                >
                   <span className="relative block overflow-hidden rounded-2xl">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={WORK_COVERS[i]} alt={pick(`Preview of ${title}`, `Tampilan ${title}`)} className="wk-cover aspect-[4/3] w-full object-cover" loading="lazy" />
+                    <img src={WORK_COVERS[i]} alt={pick(`Preview of ${title}`, `Tampilan ${title}`)} width={640} height={480} className="wk-cover aspect-[4/3] w-full object-cover" loading="lazy" decoding="async" />
                   </span>
                   <Overlay />
                   <Burst seed={bursts[i] ?? 0} />
-                </span>
-                <span className="mt-5 block text-lg font-extrabold text-neutral-900">{String(i + 1).padStart(2, "0")} · {title}</span>
-                <span className="mt-1 block text-sm font-medium leading-relaxed text-neutral-600">{pick(k.desc, k.descId)}</span>
-              </motion.button>
+                </a>
+                <h3 className="mt-5 text-lg font-extrabold text-neutral-900">
+                  <a href={k.href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="outline-none hover:text-[#2563eb] focus-visible:text-[#2563eb] focus-visible:underline">
+                    {String(i + 1).padStart(2, "0")} · {title}
+                  </a>
+                </h3>
+                <p className="mt-1 text-sm font-medium leading-relaxed text-neutral-600">{pick(k.desc, k.descId)}</p>
+                <dl className="mt-3 space-y-1 text-[13px] leading-relaxed text-neutral-500">
+                  <div className="flex gap-2"><dt className="font-bold text-neutral-700">{pick("Year", "Tahun")}</dt><dd>{k.year} · {pick(k.status, k.statusId)}</dd></div>
+                  <div className="flex gap-2"><dt className="font-bold text-neutral-700">{pick("Role", "Peran")}</dt><dd>{pick(k.role, k.roleId)}</dd></div>
+                  <div className="flex gap-2"><dt className="font-bold text-neutral-700">Stack</dt><dd>{k.stack}</dd></div>
+                </dl>
+                <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm font-bold">
+                  <a href={k.href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="text-[#2563eb] underline-offset-4 outline-none hover:underline focus-visible:underline">
+                    {pick(k.hrefLabel, k.hrefLabelId)}{external ? " ↗" : " ↓"}
+                  </a>
+                  {k.caseHref ? (
+                    <a href={k.caseHref} className="text-neutral-700 underline-offset-4 outline-none hover:text-[#2563eb] hover:underline focus-visible:underline">
+                      {pick("Case study ↓", "Case study ↓")}
+                    </a>
+                  ) : null}
+                </p>
+              </motion.article>
             );
           })}
         </div>

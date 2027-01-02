@@ -375,5 +375,11 @@ function AnimatedHero() {
 
 export default function AndreasHero() {
   const reduce = useReducedMotion();
-  return reduce ? <StaticHero /> : <AnimatedHero />;
+  /* Server tidak tahu prefers-reduced-motion; render animasi dulu
+     persis seperti server, baru tukar ke statis sesudah mount.
+     Menghilangkan error hidrasi React #418/#423 di mode
+     reduced-motion tanpa mengubah tampilan hero. */
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => { setMounted(true); }, []);
+  return mounted && reduce ? <StaticHero /> : <AnimatedHero />;
 }
