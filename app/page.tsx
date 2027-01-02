@@ -28,9 +28,9 @@ export default async function Home() {
       {/* Sisa halaman di atas hero fixed Andreas (z-0) */}
       <div className="relative z-10 bg-white">
 
-      {/* Experience khusus sebelum Work (keputusan user 2 Jan 2027
-          malam): jabatan, lomba, SEED, urut terbaru dulu, teks
-          mengalir natural tanpa card, visual + tautan media. */}
+      {/* Experience khusus sebelum Work: gabungan Panggung Langit +
+          Indeks pilihan user 2 Jan 2027 malam, tiga jalur organisasi/
+          startup/lomba, panel langit lengket berisi indeks. */}
       <ExperienceSection />
 
       {/* Karya — pembukanya transisi awan blocky di atas, lalu Work
