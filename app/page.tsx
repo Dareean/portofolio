@@ -2,7 +2,7 @@ import AndreasSection from "@/components/andreas/AndreasSection";
 import IdCardSection from "@/components/IdCardSection";
 import AboutBento from "@/components/AboutBento";
 import Kandidat4 from "@/components/scroll-kandidat/Kandidat4";
-import KaryaA from "@/components/karya-kandidat/KaryaA";
+import WorkSection from "@/components/WorkSection";
 import PrestasiSection from "@/components/PrestasiSection";
 import WritingFeed from "@/components/WritingFeed";
 import Footer from "@/components/Footer";
@@ -28,10 +28,11 @@ export default async function Home() {
       <div className="relative z-10 bg-white">
 
       {/* Karya — transisi typography zoom kandidat 4 ala @kopp sebagai
-          pembuka, lalu kandidat Karya 1 pilihan user (31 Des 2026):
-          grid editorial aksen biru elektrik, thumbnail proyek nyata */}
+          pembuka, lalu Work varian 4 Lengan L Pixel pilihan user
+          (2 Jan 2027): cover seragam, pixel sudut hover, burst klik,
+          tanpa efek senter */}
       <Kandidat4 titleOnly />
-      <KaryaA />
+      <WorkSection />
 
       {/* Prestasi kandidat 1 pilihan user (31 Des 2026): dinding bukti
           sertifikat dan foto prestasi asli, panel hitam aksen biru */}
