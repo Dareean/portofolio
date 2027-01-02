@@ -5,6 +5,7 @@ import SmoothScroll from "@/components/SmoothScroll";
 import IntroTransition from "@/components/IntroTransition";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import RecruiterAIAssistant from "@/components/RecruiterAIAssistant";
+import GridSnapCursor from "@/components/GridSnapCursor";
 import { LanguageProvider } from "@/lib/i18n";
 import Script from "next/script";
 
@@ -46,6 +47,7 @@ export default function RootLayout({
           <IntroTransition />
           <SmoothScroll>{children}</SmoothScroll>
           <RecruiterAIAssistant />
+          <GridSnapCursor />
           <div className="noise-bg" />
         </LanguageProvider>
         </ThemeProvider>
