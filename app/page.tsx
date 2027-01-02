@@ -1,7 +1,5 @@
-import PortfolioHero from "@/components/PortfolioHero";
+import AndreasSection from "@/components/andreas/AndreasSection";
 import IdCardSection from "@/components/IdCardSection";
-import JourneyTimeline from "@/components/JourneyTimeline";
-import ScrollRevealStatement from "@/components/ScrollRevealStatement";
 import AboutBento from "@/components/AboutBento";
 import Kandidat4 from "@/components/scroll-kandidat/Kandidat4";
 import KaryaA from "@/components/karya-kandidat/KaryaA";
@@ -20,16 +18,14 @@ export default async function Home() {
     <main className="min-h-screen relative bg-white [overflow-x:clip]">
       {/* overflow-x clip (bukan hidden) supaya sticky Kandidat4 tidak patah */}
       <style>{`html,body{overflow-x:clip !important}`}</style>
-      {/* Hero Section — dynamic statement & 3 core pillars */}
-      <PortfolioHero />
+      {/* Pembuka konsep Andreas pilihan user (2 Jan 2027): hero
+          langit blocky, slogan scroll typing tersinkron dengan
+          tile berkumpul, Decision Log transisi Awan Blocky
+          Melayang (kandidat 12). Bagian Perjalanan sudah dihapus. */}
+      <AndreasSection />
 
-      {/* Scroll Text Reveal Narrative — dynamic narrative ethos */}
-      <GsapRevealSection yOffset={24} duration={0.7}>
-        <ScrollRevealStatement narrativeData={cmsData.narrative} />
-      </GsapRevealSection>
-
-      {/* Section Divider */}
-      <div className="section-divider mx-auto max-w-5xl" />
+      {/* Sisa halaman di atas hero fixed Andreas (z-0) */}
+      <div className="relative z-10 bg-white">
 
       {/* Karya — transisi typography zoom kandidat 4 ala @kopp sebagai
           pembuka, lalu kandidat Karya 1 pilihan user (31 Des 2026):
@@ -52,11 +48,6 @@ export default async function Home() {
       {/* Kartu ID gantung Lightswind — tambahan di atas konsep awal */}
       <IdCardSection />
 
-      {/* Journey timeline */}
-      <GsapRevealSection yOffset={30} duration={0.8}>
-        <JourneyTimeline />
-      </GsapRevealSection>
-
       {/* Section Divider */}
       <div className="section-divider mx-auto max-w-5xl" />
 
@@ -70,6 +61,7 @@ export default async function Home() {
 
       {/* Footer */}
       <Footer siteData={cmsData.site} />
+      </div>
     </main>
   );
 }

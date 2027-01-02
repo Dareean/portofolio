@@ -40,7 +40,6 @@ export default function Footer({ siteData }: FooterProps) {
       { href: "/", label: pick("Home", "Beranda") },
       { href: "/work", label: pick("Work", "Karya") },
       { href: "/blog", label: "Blog" },
-      { href: "/journey", label: pick("Journey", "Perjalanan") },
       { href: "/contact", label: pick("Contact", "Kontak") },
     ],
     [pick("Social", "Sosial")]: [

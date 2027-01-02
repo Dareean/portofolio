@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, MapPin, Clock, Users, Code2, Download } from "lucide-react";
+import { MapPin, Clock, Users, Code2, Download } from "lucide-react";
 import { useDeviceType } from "@/lib/hooks";
 import { AboutConfig } from "@/lib/cms";
 import GsapTypingHeading from "./GsapTypingHeading";
@@ -347,15 +347,6 @@ export default function AboutBento({ aboutData }: AboutBentoProps) {
               </div>
             </div>
 
-            <div className="mt-6 pt-4 border-t border-hairline">
-              <Link
-                href="/journey"
-                className="group inline-flex items-center gap-2 text-button-md font-medium text-primary hover:text-primary-pressed transition-colors duration-200"
-              >
-                <span>{pick("Read Journey", "Baca Perjalanan")}</span>
-                <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform duration-200" />
-              </Link>
-            </div>
           </motion.div>
 
           {/* ── Card 4: Technical Stack & Tooling (Span 4) ── */}

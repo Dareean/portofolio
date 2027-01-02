@@ -1,6 +1,8 @@
 /* Karya dengan screenshot dokumentasi nyata dari public/assets.
    I-FEST, BanuaManu, Saudagro, LARAS belum punya screenshot di aset,
    jadi tidak dipasangi gambar proyek lain. */
+import { GGST_CROPPED } from "@/components/andreas/ggst-image";
+
 export const KARYA = [
   {
     title: "Green Generation Sulteng",
@@ -8,7 +10,7 @@ export const KARYA = [
     tagId: "Web Organisasi",
     desc: "A showcase for a Central Sulawesi environmental organization: activities, board members, and partners.",
     descId: "Etalase organisasi lingkungan Sulawesi Tengah, kegiatan, pengurus, dan mitra.",
-    img: "/assets/greengnsulteng_web.png",
+    img: GGST_CROPPED, /* dipotong: angka 500+/50+/10K+ belum terverifikasi */
   },
   {
     title: "Medicflow",
