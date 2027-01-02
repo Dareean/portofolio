@@ -23,7 +23,7 @@ export const KARYA: Karya[] = [
     stack: "Leadership · Vue · Laravel",
     status: "Completed · live archive", statusId: "Selesai · arsip live",
     href: "https://ifestuntad.my.id/", hrefLabel: "Live site", hrefLabelId: "Situs live",
-    caseHref: "#case-study",
+    caseHref: "/case-study#ifest",
   },
   {
     title: "BanuaManu — Smart Coop",
@@ -35,7 +35,7 @@ export const KARYA: Karya[] = [
     stack: "Next.js · IoT telemetry",
     status: "Live · still developing", statusId: "Live · terus dikembangkan",
     href: "https://banuamanu.id", hrefLabel: "Live site", hrefLabelId: "Situs live",
-    caseHref: "#case-study",
+    caseHref: "/case-study#banuamanu",
   },
   {
     title: "Saudagro Palu",

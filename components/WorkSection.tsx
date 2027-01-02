@@ -120,7 +120,7 @@ export default function WorkSection() {
                   </a>
                   {k.caseHref ? (
                     <a href={k.caseHref} className="text-neutral-700 underline-offset-4 outline-none hover:text-[#2563eb] hover:underline focus-visible:underline">
-                      {pick("Case study ↓", "Case study ↓")}
+                      {pick("Case study →", "Case study →")}
                     </a>
                   ) : null}
                 </p>

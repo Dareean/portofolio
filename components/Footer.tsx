@@ -120,7 +120,7 @@ export default function Footer({ siteData }: FooterProps) {
   const ps = useMemo(() => particles(42, 19), []);
 
   const groups: [string, [string, string][]][] = [
-    [pick("Navigation", "Navigasi"), [["#work", "Work"], ["#prestasi", "Achievements"], ["#kontak", pick("Contact", "Kontak")]]],
+    [pick("Navigation", "Navigasi"), [["/#work", "Work"], ["/case-study", "Case studies"], ["/#prestasi", "Achievements"], ["#kontak", pick("Contact", "Kontak")]]],
     [pick("Social", "Sosial"), [[github, "GitHub"], [linkedin, "LinkedIn"], [instagram, "Instagram"]]],
   ];
 

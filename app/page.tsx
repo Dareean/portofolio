@@ -2,7 +2,6 @@ import AndreasSection from "@/components/andreas/AndreasSection";
 import IdCardSection from "@/components/IdCardSection";
 import AboutBento from "@/components/AboutBento";
 import WorkSection from "@/components/WorkSection";
-import CaseStudySection from "@/components/CaseStudySection";
 import PrestasiSection from "@/components/PrestasiSection";
 import WritingFeed from "@/components/WritingFeed";
 import Footer from "@/components/Footer";
@@ -33,10 +32,9 @@ export default async function Home() {
           seragam, pixel sudut hover, burst klik, tanpa senter */}
       <WorkSection />
 
-      {/* Case study kandidat 3 Animated Edges pilihan user (2 Jan 2027):
-          cerita I-FEST + BanuaManu seperti berita, tepi pixel tumbuh
-          saat scroll, tipografi sama halaman utama. Hero tidak disentuh. */}
-      <CaseStudySection />
+      {/* Case study I-FEST + BanuaManu pindah ke halaman sendiri
+          /case-study (keputusan user 2 Jan 2027). Homepage cukup
+          tautan dari kartu Work. Hero tidak disentuh. */}
 
       {/* Achievements konsep 1 pilihan user (2 Jan 2027): Museum Wall
           + Lightbox, sertifikat asli berbingkai, klik membuka besar */}

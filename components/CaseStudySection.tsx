@@ -33,7 +33,7 @@ function Head({ s }: { s: Story }) {
       <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-neutral-950 py-3">
         <p className={kicker}>{s.kicker}</p>
         <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-neutral-500">
-          Oleh Dareean · {s.role} · {s.year}
+          By Dareean · {s.role} · {s.year}
         </p>
       </div>
       <h2 className="mt-3 max-w-4xl font-sans text-4xl font-extrabold leading-[1.02] tracking-tight text-black md:text-6xl">
@@ -53,10 +53,10 @@ function Head({ s }: { s: Story }) {
       </dl>
       <div className="mt-8 grid gap-6 md:grid-cols-2">
         <p className={body}>
-          <strong className={strong}>Awal masalahnya. </strong>{s.problem}
+          <strong className={strong}>Where it started. </strong>{s.problem}
         </p>
         <p className={body}>
-          <strong className={strong}>Bagianku. </strong>{s.myPart.join(". ")}.
+          <strong className={strong}>What I actually did. </strong>{s.myPart.join(". ")}.
         </p>
       </div>
     </header>
@@ -68,7 +68,7 @@ function Outcome({ s }: { s: Story }) {
     <footer className="mx-auto max-w-6xl px-5 pb-16 pt-4 sm:px-6">
       <div className="border-2 border-neutral-950 bg-neutral-950 p-6 text-white shadow-[6px_6px_0_#2563eb] sm:p-8">
         <h3 className="text-[11px] font-bold uppercase tracking-[0.22em] text-sky-300">
-          Hasil akhirnya · {s.status}
+          What is left standing · {s.status}
         </h3>
         <ul className="mt-4 grid gap-3 sm:grid-cols-2">
           {s.outcome.map((o) => (
@@ -82,7 +82,7 @@ function Outcome({ s }: { s: Story }) {
         {s.links.map((l) => (
           <a key={l.href} href={l.href} target="_blank" rel="noreferrer"
             className="inline-flex min-h-[44px] items-center gap-2 border-2 border-neutral-950 bg-white px-4 text-sm font-bold text-neutral-950 shadow-[4px_4px_0_#2563eb] transition hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-4 focus-visible:outline-blue-600">
-            Baca buktinya: {l.label} <span aria-hidden>↗</span>
+            See it yourself: {l.label} <span aria-hidden>↗</span>
           </a>
         ))}
       </div>
@@ -94,7 +94,7 @@ function ChapterText({ s, i }: { s: Story; i: number }) {
   const c = s.chapters[i];
   return (
     <div>
-      <p className={kicker}>Bab {String(i + 1).padStart(2, "0")} · {c.when}</p>
+      <p className={kicker}>Chapter {String(i + 1).padStart(2, "0")} · {c.when}</p>
       <h3 className="mt-3 font-sans text-3xl font-extrabold leading-tight tracking-tight text-black md:text-4xl">
         {c.title}
       </h3>
@@ -137,7 +137,7 @@ function PixelEdge({ flip = false }: { flip?: boolean }) {
 
 function EdgesStory({ s }: { s: Story }) {
   return (
-    <article className="bg-[#fbfaf7]" data-animated-edges-aligned-type>
+    <article id={s.id} className="scroll-mt-20 bg-[#fbfaf7]" data-animated-edges-aligned-type>
       <Head s={s} />
       {s.chapters.map((c, i) => (
         <div key={c.title}>
@@ -146,16 +146,12 @@ function EdgesStory({ s }: { s: Story }) {
             <div className="mx-auto grid max-w-6xl items-start gap-8 px-5 sm:px-6 lg:grid-cols-[1.15fr_1fr]">
               <div className={i % 2 ? "lg:order-2" : ""}>
                 <ChapterText s={s} i={i} />
-                <p className={`mt-4 max-w-[58ch] ${body}`}>
-                  <strong className={strong}>Kenapa bab ini penting. </strong>
-                  {i === 0 ? s.problem : s.outcome[Math.min(i - 1, s.outcome.length - 1)]}
-                </p>
               </div>
               <figure className={i % 2 ? "lg:order-1" : ""}>
                 <img src={img(s, i)} alt={alt(s, i)}
                   className="h-[300px] w-full border-2 border-neutral-950 object-cover shadow-[8px_8px_0_#0a0a0a] sm:h-[360px]" />
                 <figcaption className="mt-2 font-sans text-sm leading-relaxed text-neutral-600">
-                  {c.title} — {c.when}. Foto dokumentasi asli.
+                  {c.title}, {c.when}. Real documentation photo.
                 </figcaption>
               </figure>
             </div>
@@ -170,7 +166,7 @@ function EdgesStory({ s }: { s: Story }) {
 
 export default function CaseStudySection() {
   return (
-    <section id="case-study" aria-label="Case study I-FEST dan BanuaManu">
+    <section id="case-study" aria-label="Case studies: I-FEST and BanuaManu">
       {stories.map((s) => <EdgesStory key={s.id} s={s} />)}
     </section>
   );
